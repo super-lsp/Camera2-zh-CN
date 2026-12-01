@@ -1,45 +1,49 @@
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/.editorconfig Camera2-zh/.editorconfig
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/.gitignore Camera2-zh/.gitignore
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Camera2.csproj Camera2-zh/Camera2.csproj
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Camera2.sln Camera2-zh/Camera2.sln
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Directory.Build.targets Camera2-zh/Directory.Build.targets
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/LICENSE Camera2-zh/LICENSE
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Plugin.cs Camera2-zh/Plugin.cs
---- upstream/0.6.118/Plugin.cs	2026-12-01 21:47:50.825336800 +0800
-+++ Camera2-zh/Plugin.cs	2026-12-01 22:07:05.696530100 +0800
-@@ -1,3 +69,8 @@
- 				if(ScoresaberUtil.Reflect())
+--- a/Plugin.cs
++++ b/Plugin.cs
+@@ -32,7 +32,7 @@
+ 			Instance = this;
+ 			Log = logger;
+ 
+-			Log.Info("Camera2 loaded");
++			Log.Info("Camera2-ZH (简体中文汉化) loaded");
+ 			LoadShaders();
+ 		}
+ 
+@@ -70,6 +70,8 @@
  					SDK.ReplaySources.Register(new ScoresaberUtil.SSReplaySource());
  			});
-+
+ 
 +			CjkFontFallback.Init();
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/README.md Camera2-zh/README.md
---- upstream/0.6.118/README.md	2026-12-01 21:47:50.825840300 +0800
-+++ Camera2-zh/README.md	2026-12-01 22:01:23.569804400 +0800
-@@ -1,50 +1,50 @@
++
+ 			MainMenuAwaiter.MainMenuInitializing += delegate {
+ 				UI.SpaghettiUI.Init();
+ 			};
+--- a/README.md
++++ b/README.md
+@@ -1,50 +1,71 @@
 -# Camera2
 +# Camera2（简体中文汉化版）
  
 -[Camera Plus](https://github.com/Snow1226/CameraPlus) rewritten from scratch with focus on a cleaner, more optimized code base
-+[Camera Plus](https://github.com/Snow1226/CameraPlus) 的从零重写版，重点是更干净、更优化的代码基础。
++> 本汉化版为独立插件身份 **Camera2-ZH**（文件名 `Camera2-ZH.dll`），与官方 Camera2 互不覆盖；安装与注意事项见 [docs/安装说明.md](docs/安装说明.md)。
  
 -Please see [**The Wiki**](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki) for details on how to properly use / configure Camera2
-+关于如何正确使用 / 配置 Camera2，请参阅 [**Wiki**](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki)。
++[Camera Plus](https://github.com/Snow1226/CameraPlus) 的从零重写版，重点是更干净、更优化的代码基础。
  
 -For a "Quickstart guide" that scratches on most of the things that Camera2 can do, see [Fefelands Guide](https://www.youtube.com/watch?v=1ZJFyVqOIrY)!
-+想快速上手、了解 Camera2 大部分能力的“快速入门指南”，请看 [Fefeland 的视频](https://www.youtube.com/watch?v=1ZJFyVqOIrY)！
++关于如何正确使用 / 配置 Camera2，请参阅 [**Wiki**](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki)。
  
 -The Game version(s) specific releases are compatible with are mentioned in the Release title (Its obviously possible latest is not supported assuming its been released recently). If you need the plugin for an older version - Grab an older release that fits 🤯
-+每个 Release 标题里都会注明它兼容的游戏版本（显然，如果版本刚发布不久，最新版可能还没支持）。如果你需要旧版本游戏的插件——下载一个适配对应版本的旧 Release 就好 🤯
++想快速上手、了解 Camera2 大部分能力的“快速入门指南”，请看 [Fefeland 的视频](https://www.youtube.com/watch?v=1ZJFyVqOIrY)！
  
 -#### You can always find the latest Download in [the releases](https://github.com/kinsi55/CS_BeatSaber_Camera2/releases)
-+#### 最新下载地址永远在 [Releases 页面](https://github.com/kinsi55/CS_BeatSaber_Camera2/releases)
++每个 Release 标题里都会注明它兼容的游戏版本（显然，如果版本刚发布不久，最新版可能还没支持）。如果你需要旧版本游戏的插件——下载一个适配对应版本的旧 Release 就好 🤯
  
 -![Settings Screenshot](Screenshots/settings.jpg)
-+![设置界面截图](Screenshots/settings.jpg)
++#### 最新下载地址永远在 [Releases 页面](https://github.com/kinsi55/CS_BeatSaber_Camera2/releases)
  
 -### New features / improvements (Unless said otherwise, everything configurable per camera)
-+### 新功能 / 改进（除非特别说明，所有项目都可以按相机单独配置）
++![设置界面截图](Screenshots/settings.jpg)
  
 -#### General
 -- **Support for Replays and FPFC / FPFC toggle out of the box**
@@ -50,6 +54,45 @@ diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/README
 -	- **Walls can automagically be made visible if you happen to play a modded map**
 -	- Hiding Floor(s), Notes, Particles and more
 -- Every third person camera can follow or ignore the 360 world rotation, its not a special camera type any more
++#### 汉化界面预览
+ 
+-#### First person cameras
+-- Position smoothing ignores the rotation applied by mod maps so that [fast map rotations are actually watchable](https://www.youtube.com/watch?v=Nt7ZL50dYpI)
+-- "Force Upright" respects the map rotation, so if a map rotates you upside down your view will be upright in respect to the world rotation
++| 可见性 | 平滑 |
++| --- | --- |
++| ![可见性](Screenshots/zh-visibility.jpg) | ![平滑](Screenshots/zh-smoothing.jpg) |
+ 
+-#### Third person cameras
+-- Can either be always visible / hidden or hidden just while playing
+-- Ingame preview size customizable
++| 模组谱面 | 场景 |
++| --- | --- |
++| ![模组谱面](Screenshots/zh-modmaps.jpg) | ![场景](Screenshots/zh-scenes.jpg) |
+ 
+-### Changes
++| 特效 | 杂项 |
++| --- | --- |
++| ![特效](Screenshots/zh-effects.jpg) | ![杂项](Screenshots/zh-misc.jpg) |
+ 
+-#### General
+-- The implementation of profiles has changed
++| 显示 | |
++| --- | --- |
++| ![显示](Screenshots/zh-display.jpg) | |
+ 
+-Where as with Camera Plus you have profiles, and cameras associated to them, you now have scenes and can enable or disable any camera on a per-scene basis. Scenes are the menu, when in game, when watching a replay, etc. More details on scenes can be found [HERE](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki/Scenes)
+ 
+-#### Third person cameras
+-- When moving third person cameras the preview gets bigger to give you an easier time positioning correctly.
+-- Movement scripts
+-	- The format of movement scripts was changed to more correctly make it represent what it should be - a list of keyframes instead of a list of movements. Camera Plus movement scripts can still be used and will automatically be converted when you try to first use them
+-	- Map rotations (360 / Mod maps) are added onto the movement script to result in the combined movement
+-	- You can assign multiple movement scripts to a camera, Camera2 will then always pick a different one at random
++### 新功能 / 改进（除非特别说明，所有项目都可以按相机单独配置）
+ 
+-### Omitted features (For now™)
+-- Multiplayer related features
 +#### 通用
 +- **开箱即用支持回放（Replays）与 FPFC / FPFC 切换**
 +- 明显的性能提升，尤其是在墙体密集的谱面上
@@ -59,72 +102,67 @@ diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/README
 +	- **玩模组谱面时，墙体可以自动变为可见**
 +	- 可以隐藏地板、音符、粒子等等
 +- 每个第三人称相机都可以选择跟随或忽略 360° 世界旋转，它不再是一个特殊相机类型
- 
--#### First person cameras
--- Position smoothing ignores the rotation applied by mod maps so that [fast map rotations are actually watchable](https://www.youtube.com/watch?v=Nt7ZL50dYpI)
--- "Force Upright" respects the map rotation, so if a map rotates you upside down your view will be upright in respect to the world rotation
++
 +#### 第一人称相机
 +- 位置平滑会忽略模组谱面施加的旋转，因此[快速旋转的谱面也终于能看了](https://www.youtube.com/watch?v=Nt7ZL50dYpI)
 +- “强制保持竖直”会尊重谱面旋转：如果谱面把你转成倒立，你的视角相对世界旋转仍然是竖直的
- 
--#### Third person cameras
--- Can either be always visible / hidden or hidden just while playing
--- Ingame preview size customizable
++
 +#### 第三人称相机
 +- 可以选择始终可见 / 隐藏，或仅在游玩时隐藏
 +- 游戏内预览尺寸可自定义
- 
--### Changes
++
 +### 变更
- 
--#### General
--- The implementation of profiles has changed
++
 +#### 通用
 +- 配置方案的实现方式改了
- 
--Where as with Camera Plus you have profiles, and cameras associated to them, you now have scenes and can enable or disable any camera on a per-scene basis. Scenes are the menu, when in game, when watching a replay, etc. More details on scenes can be found [HERE](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki/Scenes)
++
 +在 Camera Plus 里有“配置档（profiles）”，相机隶属于配置档；现在变成了“场景（scenes）”，你可以按场景单独启用或禁用任意相机。场景包括：主菜单、游玩中、观看回放中等等。场景的更多细节见[这里](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki/Scenes)
- 
--#### Third person cameras
--- When moving third person cameras the preview gets bigger to give you an easier time positioning correctly.
--- Movement scripts
--	- The format of movement scripts was changed to more correctly make it represent what it should be - a list of keyframes instead of a list of movements. Camera Plus movement scripts can still be used and will automatically be converted when you try to first use them
--	- Map rotations (360 / Mod maps) are added onto the movement script to result in the combined movement
--	- You can assign multiple movement scripts to a camera, Camera2 will then always pick a different one at random
++
 +#### 第三人称相机
 +- 移动第三人称相机时，预览会变大，方便你更准确地摆位置。
 +- 运镜脚本
 +	- 运镜脚本的格式改了，现在更准确地表达它本来的含义——一组关键帧，而不是一组移动。Camera Plus 的运镜脚本仍然可用，第一次使用时会被自动转换
 +	- 谱面旋转（360° / 模组谱面）会叠加到运镜脚本上，得到最终的合成运动
 +	- 一个相机可以指定多个运镜脚本，Camera2 每次会随机挑一个不同的
- 
--### Omitted features (For now™)
--- Multiplayer related features
++
 +### 暂未实现的功能（“暂时”™）
 +- 多人模式相关功能
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/SuppressRefereces.targets Camera2-zh/SuppressRefereces.targets
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/manifest.json Camera2-zh/manifest.json
---- upstream/0.6.118/manifest.json	2026-12-01 21:47:50.839840900 +0800
-+++ Camera2-zh/manifest.json	2026-12-01 22:01:23.549915400 +0800
-@@ -4,7 +4,7 @@
- 	"name": "Camera2",
- 	"author": "Kinsi55",
+--- a/manifest.json
++++ b/manifest.json
+@@ -1,15 +1,18 @@
+ {
+ 	"$schema": "https://raw.githubusercontent.com/bsmg/BSIPA-MetadataFileSchema/master/Schema.json",
+-	"id": "Camera2",
+-	"name": "Camera2",
+-	"author": "Kinsi55",
++	"id": "Camera2-ZH",
++	"name": "Camera2 简体中文",
++	"author": "Kinsi55（汉化：super-lsp）",
  	"version": "0.6.118",
 -	"description": "If Camera Plus is so good, why is there no Camera Plus 2?",
-+	"description": "如果 Camera Plus 那么好，那为什么没有 Camera Plus 2？—— Camera2 从零重写，为桌面端多机位观赛提供大量高级选项与工具。",
++	"description": "Camera2 的简体中文汉化版：如果 Camera Plus 那么好，那为什么没有 Camera Plus 2？—— 从零重写，为桌面端多机位观赛提供大量高级选项与工具。",
  	"gameVersion": "1.40.0",
  	"dependsOn": {
  		"BSIPA": "^4.3.5",
-@@ -21,4 +21,4 @@
+ 		"BeatSaberMarkupLanguage": "^1.12.2"
+ 	},
++	"loadBefore": [
++		"Camera2"
++	],
+ 	"loadAfter": [
+ 		"ScoreSaber",
+ 		"SongCore",
+@@ -19,6 +22,7 @@
+ 		"CustomNotes"
+ 	],
  	"conflictsWith": {
- 		"CameraPlus": ">=4.0.0"
+-		"CameraPlus": ">=4.0.0"
++		"CameraPlus": ">=4.0.0",
++		"Camera2": ">=0.0.0"
  	}
--}
-+}
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/.github/FUNDING.yml Camera2-zh/.github/FUNDING.yml
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/.github/ISSUE_TEMPLATE/bug_report.md Camera2-zh/.github/ISSUE_TEMPLATE/bug_report.md
---- upstream/0.6.118/.github/ISSUE_TEMPLATE/bug_report.md	2026-12-01 21:47:50.808831600 +0800
-+++ Camera2-zh/.github/ISSUE_TEMPLATE/bug_report.md	2026-12-01 22:01:25.732288200 +0800
+-}+}
+--- a/.github/ISSUE_TEMPLATE/bug_report.md
++++ b/.github/ISSUE_TEMPLATE/bug_report.md
 @@ -1,12 +1,12 @@
  ---
 -name: Bug report
@@ -143,9 +181,8 @@ diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/.githu
  
 -Additionally, please create a Zip file of your Camera2 config folder and attach it to the issue, thanks!
 +另外，请把 Camera2 配置文件夹打包成 Zip 并附加到这个 Issue 里，谢谢！
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/.github/ISSUE_TEMPLATE/feature_request.md Camera2-zh/.github/ISSUE_TEMPLATE/feature_request.md
---- upstream/0.6.118/.github/ISSUE_TEMPLATE/feature_request.md	2026-12-01 21:47:50.808831600 +0800
-+++ Camera2-zh/.github/ISSUE_TEMPLATE/feature_request.md	2026-12-01 22:01:25.751803000 +0800
+--- a/.github/ISSUE_TEMPLATE/feature_request.md
++++ b/.github/ISSUE_TEMPLATE/feature_request.md
 @@ -1,10 +1,10 @@
  ---
 -name: Feature request
@@ -160,18 +197,8 @@ diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/.githu
  
 -Got an idea for a feature you'd love to see? Please describe in detail what your idea is, why you think it would make sense to add it and possibly provide examples of your use case
 +有想要的新功能吗？请详细描述你的想法、为什么你觉得加入它有意义，最好再给出你的使用场景示例。
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Behaviours/Cam.cs Camera2-zh/Behaviours/Cam.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Behaviours/CamPositioner.cs Camera2-zh/Behaviours/CamPositioner.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Behaviours/CamPostprocessor.cs Camera2-zh/Behaviours/CamPostprocessor.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Behaviours/CamerasViewport.cs Camera2-zh/Behaviours/CamerasViewport.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Behaviours/ParentShield.cs Camera2-zh/Behaviours/ParentShield.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Behaviours/PositionableCam.cs Camera2-zh/Behaviours/PositionableCam.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Configuration/CameraBoundsConfig.cs Camera2-zh/Configuration/CameraBoundsConfig.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Configuration/CameraSettings.cs Camera2-zh/Configuration/CameraSettings.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Configuration/MovementScript.cs Camera2-zh/Configuration/MovementScript.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Configuration/SceneSettings.cs Camera2-zh/Configuration/SceneSettings.cs
---- upstream/0.6.118/Configuration/SceneSettings.cs	2026-12-01 21:47:50.814335100 +0800
-+++ Camera2-zh/Configuration/SceneSettings.cs	2026-12-01 22:01:08.665341500 +0800
+--- a/Configuration/SceneSettings.cs
++++ b/Configuration/SceneSettings.cs
 @@ -46,7 +46,7 @@
  
  						File.Move(ConfigUtil.ScenesCfg, $"{ConfigUtil.ScenesCfg}.corrupted");
@@ -181,48 +208,17 @@ diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Config
  						return;
  					}
  				}
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/DisableSmoothCamera.cs Camera2-zh/HarmonyPatches/DisableSmoothCamera.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/GlobalFPSCap.cs Camera2-zh/HarmonyPatches/GlobalFPSCap.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/HookFPFCToggle.cs Camera2-zh/HarmonyPatches/HookFPFCToggle.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/HookLevelRotation.cs Camera2-zh/HarmonyPatches/HookLevelRotation.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/HookLeveldata.cs Camera2-zh/HarmonyPatches/HookLeveldata.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/HookMultiplayer.cs Camera2-zh/HarmonyPatches/HookMultiplayer.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/HookRoomAdjust.cs Camera2-zh/HarmonyPatches/HookRoomAdjust.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/HookSettingsManager.cs Camera2-zh/HarmonyPatches/HookSettingsManager.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/HookSongStartPause.cs Camera2-zh/HarmonyPatches/HookSongStartPause.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/InitOnMainAvailable.cs Camera2-zh/HarmonyPatches/InitOnMainAvailable.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/NoBloomFix.cs Camera2-zh/HarmonyPatches/NoBloomFix.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/TransparentWalls.cs Camera2-zh/HarmonyPatches/TransparentWalls.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Interfaces/CameraSubSettings.cs Camera2-zh/Interfaces/CameraSubSettings.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Interfaces/Middleware.cs Camera2-zh/Interfaces/Middleware.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Managers/CamManager.cs Camera2-zh/Managers/CamManager.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Managers/MovementScriptManager.cs Camera2-zh/Managers/MovementScriptManager.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Managers/ScenesManager.cs Camera2-zh/Managers/ScenesManager.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Managers/ShaderManager.cs Camera2-zh/Managers/ShaderManager.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Middlewares/FPSLimiter.cs Camera2-zh/Middlewares/FPSLimiter.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Middlewares/Follow360.cs Camera2-zh/Middlewares/Follow360.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Middlewares/ModmapExtensions.cs Camera2-zh/Middlewares/ModmapExtensions.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Middlewares/MovementScriptProcessor.cs Camera2-zh/Middlewares/MovementScriptProcessor.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Middlewares/Multiplayer.cs Camera2-zh/Middlewares/Multiplayer.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Middlewares/Smoothfollow.cs Camera2-zh/Middlewares/Smoothfollow.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Middlewares/VMCAvatar.cs Camera2-zh/Middlewares/VMCAvatar.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/SDK/Cameras.cs Camera2-zh/SDK/Cameras.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/SDK/OverrideToken.cs Camera2-zh/SDK/OverrideToken.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/SDK/ReplaySources.cs Camera2-zh/SDK/ReplaySources.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/SDK/Scenes.cs Camera2-zh/SDK/Scenes.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Screenshots/customScenesExample1.jpg Camera2-zh/Screenshots/customScenesExample1.jpg
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Screenshots/customScenesExample2.jpg Camera2-zh/Screenshots/customScenesExample2.jpg
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Screenshots/customScenesUI.jpg Camera2-zh/Screenshots/customScenesUI.jpg
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Screenshots/movementScriptExample.jpg Camera2-zh/Screenshots/movementScriptExample.jpg
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Screenshots/settings.jpg Camera2-zh/Screenshots/settings.jpg
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Shaders/LuminanceKey.shader Camera2-zh/Shaders/LuminanceKey.shader
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Shaders/MotionBlur.shader Camera2-zh/Shaders/MotionBlur.shader
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Shaders/TexOuline.shader Camera2-zh/Shaders/TexOuline.shader
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Shaders/VolumetricBlit.shader Camera2-zh/Shaders/VolumetricBlit.shader
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Shaders/camera2utils Camera2-zh/Shaders/camera2utils
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/CustomScenesSwitchUI.cs Camera2-zh/UI/CustomScenesSwitchUI.cs
---- upstream/0.6.118/UI/CustomScenesSwitchUI.cs	2026-12-01 21:47:50.832842100 +0800
-+++ Camera2-zh/UI/CustomScenesSwitchUI.cs	2026-12-01 22:01:08.664840600 +0800
+Binary files a/Screenshots/customScenesUI.jpg and b/Screenshots/customScenesUI.jpg differ
+Binary files a/Screenshots/settings.jpg and b/Screenshots/settings.jpg differ
+Binary files /dev/null and b/Screenshots/zh-display.jpg differ
+Binary files /dev/null and b/Screenshots/zh-effects.jpg differ
+Binary files /dev/null and b/Screenshots/zh-misc.jpg differ
+Binary files /dev/null and b/Screenshots/zh-modmaps.jpg differ
+Binary files /dev/null and b/Screenshots/zh-scenes.jpg differ
+Binary files /dev/null and b/Screenshots/zh-smoothing.jpg differ
+Binary files /dev/null and b/Screenshots/zh-visibility.jpg differ
+--- a/UI/CustomScenesSwitchUI.cs
++++ b/UI/CustomScenesSwitchUI.cs
 @@ -16,7 +16,7 @@
  
  		bool exists => ScenesManager.settings.customScenes.ContainsKey(name);
@@ -232,28 +228,29 @@ diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/Cus
  
  		string camCount {
  			get {
-@@ -24,12 +25,7 @@
- 					return "";
+@@ -25,11 +25,7 @@
  
  				var c = ScenesManager.settings.customScenes[name].Count;
--
+ 
 -				var s = $"{c} camera";
 -
 -				if(c == 1) return s;
- 
+-
 -				return s + "s";
 +				return $"{c} 个相机";
  			}
  		}
  
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/SpaghettiUI.cs Camera2-zh/UI/SpaghettiUI.cs
---- upstream/0.6.118/UI/SpaghettiUI.cs	2026-12-01 21:47:50.833340500 +0800
-+++ Camera2-zh/UI/SpaghettiUI.cs	2026-12-01 22:01:08.664340000 +0800
-@@ -1,3 +9,7 @@
+--- a/UI/SpaghettiUI.cs
++++ b/UI/SpaghettiUI.cs
+@@ -9,6 +9,7 @@
  using Camera2.Behaviours;
  using Camera2.Configuration;
  using Camera2.Managers;
 +using Camera2.Utils;
+ using HarmonyLib;
+ using HMUI;
+ using System;
 @@ -31,7 +32,7 @@
  		internal static CustomScenesSwitchUI scenesSwitchUI = new CustomScenesSwitchUI();
  
@@ -263,20 +260,20 @@ diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/Spa
  
  			GameplaySetup.Instance.AddTab("Camera2", "Camera2.UI.Views.customScenesList.bsml", scenesSwitchUI);
  		}
-@@ -294,6 +295,13 @@
- 		[UIAction("SetRenderDistanceNear")] void SetRenderDistanceNear() => cam.settings.farZ = 6f;
+@@ -295,6 +296,13 @@
  		[UIAction("SetRenderDistanceShort")] void SetRenderDistanceShort() => cam.settings.farZ = 10f;
  		[UIAction("SetRenderDistanceUnlimited")] void SetRenderDistanceUnlimited() => cam.settings.farZ = 5000f;
-+
+ 
 +		// 下拉框显示中文（BSML 的 formatter 机制），底层枚举值保持不变
 +		[UIAction("formatCameraType")] string FormatCameraType(object value) => value is CameraType t ? ZhNames.Of(t) : value?.ToString();
 +		[UIAction("formatWorldCamVisibility")] string FormatWorldCamVisibility(object value) => value is WorldCamVisibility v ? ZhNames.Of(v) : value?.ToString();
 +		[UIAction("formatWallVisibility")] string FormatWallVisibility(object value) => value is WallVisiblity v ? ZhNames.Of(v) : value?.ToString();
 +		[UIAction("formatNoteVisibility")] string FormatNoteVisibility(object value) => value is NoteVisibility v ? ZhNames.Of(v) : value?.ToString();
 +		[UIAction("formatAvatarVisibility")] string FormatAvatarVisibility(object value) => value is AvatarVisibility v ? ZhNames.Of(v) : value?.ToString();
- 
++
  
  		private static readonly List<object> types = new List<object> { CameraType.FirstPerson, CameraType.Positionable };
+ 		private static readonly List<object> antiAliasingLevels = new List<object> { 1, 2, 4, 8 };
 @@ -307,6 +315,8 @@
  		class SceneToggle : NotifiableSettingsObj {
  			internal SettingsView host;
@@ -358,11 +355,10 @@ diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/Spa
  				try {
  					desc = (new WebClient()).DownloadString("http://kinsi.me/sponsors/bsout.php");
  				} catch { }
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/Views/camList.bsml Camera2-zh/UI/Views/camList.bsml
---- upstream/0.6.118/UI/Views/camList.bsml	2026-12-01 21:47:50.833842700 +0800
-+++ Camera2-zh/UI/Views/camList.bsml	2026-12-01 22:01:47.093412500 +0800
+--- a/UI/Views/camList.bsml
++++ b/UI/Views/camList.bsml
 @@ -1,16 +1,16 @@
- ﻿<vertical xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://raw.githubusercontent.com/monkeymanboy/BSML-Docs/gh-pages/BSMLSchema.xsd'>
+ <vertical xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://raw.githubusercontent.com/monkeymanboy/BSML-Docs/gh-pages/BSMLSchema.xsd'>
  	<horizontal bg='panel-top-gradient' anchor-min-y='-1'>
 -		<text text='Cameras' align='Center'></text>
 +		<text text='相机列表' align='Center'></text>
@@ -477,14 +473,11 @@ diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/Vie
  			</vertical>
  		</vertical>
  	</modal>
--</vertical>
-+</vertical>
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/Views/camPreview.bsml Camera2-zh/UI/Views/camPreview.bsml
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/Views/camSettings.bsml Camera2-zh/UI/Views/camSettings.bsml
---- upstream/0.6.118/UI/Views/camSettings.bsml	2026-12-01 21:47:50.834340700 +0800
-+++ Camera2-zh/UI/Views/camSettings.bsml	2026-12-01 22:00:06.203070400 +0800
+-</vertical>+</vertical>
+--- a/UI/Views/camSettings.bsml
++++ b/UI/Views/camSettings.bsml
 @@ -1,174 +1,174 @@
- ﻿<vertical child-control-height='false' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://raw.githubusercontent.com/monkeymanboy/BSML-Docs/gh-pages/BSMLSchema.xsd'>
+ <vertical child-control-height='false' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://raw.githubusercontent.com/monkeymanboy/BSML-Docs/gh-pages/BSMLSchema.xsd'>
  	<tab-selector tab-tag='tabs' id='tabSelector'/>
  
 -	<tab tags='tabs' tab-name='General'>
@@ -731,228 +724,211 @@ diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/Vie
 +			<slider-setting text='高度' min='0.04' max='1' increment='0.02' value='viewRect_height' bind-value='true' apply-on-change='true'/>
  		</vertical>
  	</tab>
--</vertical>
-+</vertical>
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/Views/customScenesList.bsml Camera2-zh/UI/Views/customScenesList.bsml
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/BloomShite.cs Camera2-zh/Utils/BloomShite.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj Camera2-zh/Utils/CjkFontFallback.cs upstream/0.6.118/Utils/CjkFontFallback.cs
---- Camera2-zh/Utils/CjkFontFallback.cs	2026-12-01 22:00:52.795265400 +0800
-+++ upstream/0.6.118/Utils/CjkFontFallback.cs
-@@ -1,102 +1,0 @@
--using BeatSaberMarkupLanguage;
--using BeatSaberMarkupLanguage.Util;
--using IPA.Utilities.Async;
--using System;
--using System.Linq;
--using System.Threading.Tasks;
--using TMPro;
--
--namespace Camera2.Utils {
--	/// <summary>
--	/// 中文字体兜底。
--	///
--	/// BSML 1.12.x 在初始化时会把游戏自带的中日韩 fallback 字体
--	/// （NotoSansJP / NotoSansKR / SourceHanSansCN）从主字体上移除，只补一个
--	/// Segoe UI；而 Segoe UI 不含中文字形。结果是插件界面里的中文会变成方块。
--	///
--	/// 这里在系统字体加载完成、主菜单出现之后，把 Windows 自带的中文字体
--	/// （微软雅黑 / 宋体等）挂到 BSML 主字体的 fallback 链上，保证中文可显示。
--	/// 任何一步失败都只写日志，绝不抛异常、不影响插件加载。
--	/// </summary>
--	internal static class CjkFontFallback {
--		private static readonly string[] CandidateFamilies = {
--			"Microsoft YaHei UI",
--			"Microsoft YaHei",
--			"Microsoft JhengHei UI",
--			"SimSun",
--		};
--
--		private const int MaxAttempts = 300;
--		private const int RetryDelayMs = 100;
--
--		internal static void Init() {
--			Task.Run(ApplyWhenReadyAsync);
--		}
--
--		private static async Task ApplyWhenReadyAsync() {
--			try {
--				await FontManager.AsyncLoadSystemFonts();
--			} catch(Exception ex) {
--				Plugin.Log?.Warn($"CJK font fallback: 系统字体加载失败：{ex.Message}");
--				return;
--			}
--
--			try {
--				await MainMenuAwaiter.WaitForMainMenuAsync();
--			} catch(Exception ex) {
--				Plugin.Log?.Warn($"CJK font fallback: 等待主菜单失败：{ex.Message}");
--				return;
--			}
--
--			// BSML 在主菜单初始化后才会把 MainTextFont 赋值，这里轮询等它就绪。
--			for(int attempt = 0; attempt < MaxAttempts; attempt++) {
--				try {
--					bool done = await UnityMainThreadTaskScheduler.Factory.StartNew(ApplyOnMainThread);
--					if(done)
--						return;
--				} catch(Exception ex) {
--					Plugin.Log?.Warn($"CJK font fallback: 应用字体失败：{ex.Message}");
--					return;
--				}
--
--				await Task.Delay(RetryDelayMs);
--			}
--
--			Plugin.Log?.Warn("CJK font fallback: 超时仍未拿到 BSML 主字体，已放弃");
--		}
--
--		/// <summary>必须在主线程调用。返回 true 表示不再需要重试。</summary>
--		private static bool ApplyOnMainThread() {
--			TMP_FontAsset mainFont = BeatSaberUI.MainTextFont;
--			if(mainFont == null)
--				return false;
--
--			var fallbacks = mainFont.fallbackFontAssetTable;
--			if(fallbacks == null)
--				return true;
--
--			int added = 0;
--			foreach(string family in CandidateFamilies) {
--				try {
--					if(!FontManager.TryGetTMPFontByFamily(family, out TMP_FontAsset font) || font == null)
--						continue;
--
--					if(fallbacks.Any(x => x != null && x.name == font.name))
--						continue;
--
--					fallbacks.Add(font);
--					added++;
--				} catch(Exception ex) {
--					Plugin.Log?.Warn($"CJK font fallback: 加载字体 \"{family}\" 失败：{ex.Message}");
--				}
--			}
--
--			if(added > 0)
--				Plugin.Log?.Info($"CJK font fallback: 已挂载 {added} 个中文字体到 BSML 主字体");
--			else
--				Plugin.Log?.Warn("CJK font fallback: 没有找到可用的中文字体（可能需要安装微软雅黑）");
--
--			return true;
--		}
--	}
--}
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/Configs.cs Camera2-zh/Utils/Configs.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/CustomNotes.cs Camera2-zh/Utils/CustomNotes.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/Easings.cs Camera2-zh/Utils/Easings.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/GameScenes.cs Camera2-zh/Utils/GameScenes.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/JsonConverters.cs Camera2-zh/Utils/JsonConverters.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/ModMaps.cs Camera2-zh/Utils/ModMaps.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/OscClient.cs Camera2-zh/Utils/OscClient.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/Scoresaber.cs Camera2-zh/Utils/Scoresaber.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/SharedCoroutineStarter.cs Camera2-zh/Utils/SharedCoroutineStarter.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/TransformChain.cs Camera2-zh/Utils/TransformChain.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/VisibilityMasks.cs Camera2-zh/Utils/VisibilityMasks.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/WinAPI.cs Camera2-zh/Utils/WinAPI.cs
-diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj Camera2-zh/Utils/ZhNames.cs upstream/0.6.118/Utils/ZhNames.cs
---- Camera2-zh/Utils/ZhNames.cs	2026-12-01 22:00:52.779266700 +0800
-+++ upstream/0.6.118/Utils/ZhNames.cs
-@@ -1,99 +1,0 @@
--using Camera2.Configuration;
--
--namespace Camera2.Utils {
--	/// <summary>
--	/// 面向玩家的中文枚举名称（用于下拉框、场景勾选、相机详情等）。
--	/// BSML 默认会直接显示枚举成员名，汉化后统一走这里。
--	/// </summary>
--	internal static class ZhNames {
--		internal static string Of(CameraType type) {
--			switch(type) {
--				case CameraType.FirstPerson:
--					return "第一人称";
--				case CameraType.Attached:
--					return "附着跟随";
--				case CameraType.Positionable:
--					return "可定位";
--				default:
--					return type.ToString();
--			}
--		}
--
--		internal static string Of(WorldCamVisibility visibility) {
--			switch(visibility) {
--				case WorldCamVisibility.Visible:
--					return "显示";
--				case WorldCamVisibility.HiddenWhilePlaying:
--					return "游玩时隐藏";
--				case WorldCamVisibility.Hidden:
--					return "隐藏";
--				default:
--					return visibility.ToString();
--			}
--		}
--
--		internal static string Of(WallVisiblity visibility) {
--			switch(visibility) {
--				case WallVisiblity.Visible:
--					return "显示";
--				case WallVisiblity.Transparent:
--					return "半透明";
--				case WallVisiblity.Hidden:
--					return "隐藏";
--				default:
--					return visibility.ToString();
--			}
--		}
--
--		internal static string Of(NoteVisibility visibility) {
--			switch(visibility) {
--				case NoteVisibility.Hidden:
--					return "隐藏";
--				case NoteVisibility.Visible:
--					return "显示";
--				case NoteVisibility.ForceCustomNotes:
--					return "强制使用自定义音符";
--				default:
--					return visibility.ToString();
--			}
--		}
--
--		internal static string Of(AvatarVisibility visibility) {
--			switch(visibility) {
--				case AvatarVisibility.Hidden:
--					return "隐藏";
--				case AvatarVisibility.Visible:
--					return "显示";
--				case AvatarVisibility.ForceVisibleInFP:
--					return "第一人称下强制显示";
--				default:
--					return visibility.ToString();
--			}
--		}
--
--		internal static string Of(SceneTypes scene) {
--			switch(scene) {
--				case SceneTypes.Menu:
--					return "主菜单";
--				case SceneTypes.MultiplayerMenu:
--					return "多人模式菜单";
--				case SceneTypes.Playing:
--					return "游玩中";
--				case SceneTypes.Playing360:
--					return "360°/90° 游玩";
--				case SceneTypes.PlayingModmap:
--					return "模组谱面游玩";
--				case SceneTypes.PlayingMulti:
--					return "多人游玩";
--				case SceneTypes.SpectatingMulti:
--					return "多人观战";
--				case SceneTypes.Replay:
--					return "回放";
--				case SceneTypes.FPFC:
--					return "FPFC";
--				default:
--					return scene.ToString();
--			}
--		}
--	}
--}
+-</vertical>+</vertical>
+--- /dev/null
++++ b/Utils/CjkFontFallback.cs
+@@ -0,0 +1,102 @@
++using BeatSaberMarkupLanguage;
++using BeatSaberMarkupLanguage.Util;
++using IPA.Utilities.Async;
++using System;
++using System.Linq;
++using System.Threading.Tasks;
++using TMPro;
++
++namespace Camera2.Utils {
++	/// <summary>
++	/// 中文字体兜底。
++	///
++	/// BSML 1.12.x 在初始化时会把游戏自带的中日韩 fallback 字体
++	/// （NotoSansJP / NotoSansKR / SourceHanSansCN）从主字体上移除，只补一个
++	/// Segoe UI；而 Segoe UI 不含中文字形。结果是插件界面里的中文会变成方块。
++	///
++	/// 这里在系统字体加载完成、主菜单出现之后，把 Windows 自带的中文字体
++	/// （微软雅黑 / 宋体等）挂到 BSML 主字体的 fallback 链上，保证中文可显示。
++	/// 任何一步失败都只写日志，绝不抛异常、不影响插件加载。
++	/// </summary>
++	internal static class CjkFontFallback {
++		private static readonly string[] CandidateFamilies = {
++			"Microsoft YaHei UI",
++			"Microsoft YaHei",
++			"Microsoft JhengHei UI",
++			"SimSun",
++		};
++
++		private const int MaxAttempts = 300;
++		private const int RetryDelayMs = 100;
++
++		internal static void Init() {
++			Task.Run(ApplyWhenReadyAsync);
++		}
++
++		private static async Task ApplyWhenReadyAsync() {
++			try {
++				await FontManager.AsyncLoadSystemFonts();
++			} catch(Exception ex) {
++				Plugin.Log?.Warn($"CJK font fallback: 系统字体加载失败：{ex.Message}");
++				return;
++			}
++
++			try {
++				await MainMenuAwaiter.WaitForMainMenuAsync();
++			} catch(Exception ex) {
++				Plugin.Log?.Warn($"CJK font fallback: 等待主菜单失败：{ex.Message}");
++				return;
++			}
++
++			// BSML 在主菜单初始化后才会把 MainTextFont 赋值，这里轮询等它就绪。
++			for(int attempt = 0; attempt < MaxAttempts; attempt++) {
++				try {
++					bool done = await UnityMainThreadTaskScheduler.Factory.StartNew(ApplyOnMainThread);
++					if(done)
++						return;
++				} catch(Exception ex) {
++					Plugin.Log?.Warn($"CJK font fallback: 应用字体失败：{ex.Message}");
++					return;
++				}
++
++				await Task.Delay(RetryDelayMs);
++			}
++
++			Plugin.Log?.Warn("CJK font fallback: 超时仍未拿到 BSML 主字体，已放弃");
++		}
++
++		/// <summary>必须在主线程调用。返回 true 表示不再需要重试。</summary>
++		private static bool ApplyOnMainThread() {
++			TMP_FontAsset mainFont = BeatSaberUI.MainTextFont;
++			if(mainFont == null)
++				return false;
++
++			var fallbacks = mainFont.fallbackFontAssetTable;
++			if(fallbacks == null)
++				return true;
++
++			int added = 0;
++			foreach(string family in CandidateFamilies) {
++				try {
++					if(!FontManager.TryGetTMPFontByFamily(family, out TMP_FontAsset font) || font == null)
++						continue;
++
++					if(fallbacks.Any(x => x != null && x.name == font.name))
++						continue;
++
++					fallbacks.Add(font);
++					added++;
++				} catch(Exception ex) {
++					Plugin.Log?.Warn($"CJK font fallback: 加载字体 \"{family}\" 失败：{ex.Message}");
++				}
++			}
++
++			if(added > 0)
++				Plugin.Log?.Info($"CJK font fallback: 已挂载 {added} 个中文字体到 BSML 主字体");
++			else
++				Plugin.Log?.Warn("CJK font fallback: 没有找到可用的中文字体（可能需要安装微软雅黑）");
++
++			return true;
++		}
++	}
++}
+--- /dev/null
++++ b/Utils/ZhNames.cs
+@@ -0,0 +1,99 @@
++using Camera2.Configuration;
++
++namespace Camera2.Utils {
++	/// <summary>
++	/// 面向玩家的中文枚举名称（用于下拉框、场景勾选、相机详情等）。
++	/// BSML 默认会直接显示枚举成员名，汉化后统一走这里。
++	/// </summary>
++	internal static class ZhNames {
++		internal static string Of(CameraType type) {
++			switch(type) {
++				case CameraType.FirstPerson:
++					return "第一人称";
++				case CameraType.Attached:
++					return "附着跟随";
++				case CameraType.Positionable:
++					return "可定位";
++				default:
++					return type.ToString();
++			}
++		}
++
++		internal static string Of(WorldCamVisibility visibility) {
++			switch(visibility) {
++				case WorldCamVisibility.Visible:
++					return "显示";
++				case WorldCamVisibility.HiddenWhilePlaying:
++					return "游玩时隐藏";
++				case WorldCamVisibility.Hidden:
++					return "隐藏";
++				default:
++					return visibility.ToString();
++			}
++		}
++
++		internal static string Of(WallVisiblity visibility) {
++			switch(visibility) {
++				case WallVisiblity.Visible:
++					return "显示";
++				case WallVisiblity.Transparent:
++					return "半透明";
++				case WallVisiblity.Hidden:
++					return "隐藏";
++				default:
++					return visibility.ToString();
++			}
++		}
++
++		internal static string Of(NoteVisibility visibility) {
++			switch(visibility) {
++				case NoteVisibility.Hidden:
++					return "隐藏";
++				case NoteVisibility.Visible:
++					return "显示";
++				case NoteVisibility.ForceCustomNotes:
++					return "强制使用自定义音符";
++				default:
++					return visibility.ToString();
++			}
++		}
++
++		internal static string Of(AvatarVisibility visibility) {
++			switch(visibility) {
++				case AvatarVisibility.Hidden:
++					return "隐藏";
++				case AvatarVisibility.Visible:
++					return "显示";
++				case AvatarVisibility.ForceVisibleInFP:
++					return "第一人称下强制显示";
++				default:
++					return visibility.ToString();
++			}
++		}
++
++		internal static string Of(SceneTypes scene) {
++			switch(scene) {
++				case SceneTypes.Menu:
++					return "主菜单";
++				case SceneTypes.MultiplayerMenu:
++					return "多人模式菜单";
++				case SceneTypes.Playing:
++					return "游玩中";
++				case SceneTypes.Playing360:
++					return "360°/90° 游玩";
++				case SceneTypes.PlayingModmap:
++					return "模组谱面游玩";
++				case SceneTypes.PlayingMulti:
++					return "多人游玩";
++				case SceneTypes.SpectatingMulti:
++					return "多人观战";
++				case SceneTypes.Replay:
++					return "回放";
++				case SceneTypes.FPFC:
++					return "FPFC";
++				default:
++					return scene.ToString();
++			}
++		}
++	}
++}

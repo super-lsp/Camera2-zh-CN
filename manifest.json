@@ -1,15 +1,18 @@
 ﻿{
 	"$schema": "https://raw.githubusercontent.com/bsmg/BSIPA-MetadataFileSchema/master/Schema.json",
-	"id": "Camera2",
-	"name": "Camera2",
-	"author": "Kinsi55",
+	"id": "Camera2-ZH",
+	"name": "Camera2 简体中文",
+	"author": "Kinsi55（汉化：super-lsp）",
 	"version": "0.6.118",
-	"description": "如果 Camera Plus 那么好，那为什么没有 Camera Plus 2？—— Camera2 从零重写，为桌面端多机位观赛提供大量高级选项与工具。",
+	"description": "Camera2 的简体中文汉化版：如果 Camera Plus 那么好，那为什么没有 Camera Plus 2？—— 从零重写，为桌面端多机位观赛提供大量高级选项与工具。",
 	"gameVersion": "1.40.0",
 	"dependsOn": {
 		"BSIPA": "^4.3.5",
 		"BeatSaberMarkupLanguage": "^1.12.2"
 	},
+	"loadBefore": [
+		"Camera2"
+	],
 	"loadAfter": [
 		"ScoreSaber",
 		"SongCore",
@@ -19,6 +22,7 @@
 		"CustomNotes"
 	],
 	"conflictsWith": {
-		"CameraPlus": ">=4.0.0"
+		"CameraPlus": ">=4.0.0",
+		"Camera2": ">=0.0.0"
 	}
 }

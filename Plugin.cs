@@ -32,7 +32,7 @@ namespace Camera2 {
 			Instance = this;
 			Log = logger;
 
-			Log.Info("Camera2 loaded");
+			Log.Info("Camera2-ZH (简体中文汉化) loaded");
 			LoadShaders();
 		}
 

@@ -1,5 +1,7 @@
 # Camera2（简体中文汉化版）
 
+> 本汉化版为独立插件身份 **Camera2-ZH**（文件名 `Camera2-ZH.dll`），与官方 Camera2 互不覆盖；安装与注意事项见 [docs/安装说明.md](docs/安装说明.md)。
+
 [Camera Plus](https://github.com/Snow1226/CameraPlus) 的从零重写版，重点是更干净、更优化的代码基础。
 
 关于如何正确使用 / 配置 Camera2，请参阅 [**Wiki**](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki)。
