@@ -1,50 +1,50 @@
-# Camera2
+# Camera2（简体中文汉化版）
 
-[Camera Plus](https://github.com/Snow1226/CameraPlus) rewritten from scratch with focus on a cleaner, more optimized code base
+[Camera Plus](https://github.com/Snow1226/CameraPlus) 的从零重写版，重点是更干净、更优化的代码基础。
 
-Please see [**The Wiki**](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki) for details on how to properly use / configure Camera2
+关于如何正确使用 / 配置 Camera2，请参阅 [**Wiki**](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki)。
 
-For a "Quickstart guide" that scratches on most of the things that Camera2 can do, see [Fefelands Guide](https://www.youtube.com/watch?v=1ZJFyVqOIrY)!
+想快速上手、了解 Camera2 大部分能力的“快速入门指南”，请看 [Fefeland 的视频](https://www.youtube.com/watch?v=1ZJFyVqOIrY)！
 
-The Game version(s) specific releases are compatible with are mentioned in the Release title (Its obviously possible latest is not supported assuming its been released recently). If you need the plugin for an older version - Grab an older release that fits 🤯
+每个 Release 标题里都会注明它兼容的游戏版本（显然，如果版本刚发布不久，最新版可能还没支持）。如果你需要旧版本游戏的插件——下载一个适配对应版本的旧 Release 就好 🤯
 
-#### You can always find the latest Download in [the releases](https://github.com/kinsi55/CS_BeatSaber_Camera2/releases)
+#### 最新下载地址永远在 [Releases 页面](https://github.com/kinsi55/CS_BeatSaber_Camera2/releases)
 
-![Settings Screenshot](Screenshots/settings.jpg)
+![设置界面截图](Screenshots/settings.jpg)
 
-### New features / improvements (Unless said otherwise, everything configurable per camera)
+### 新功能 / 改进（除非特别说明，所有项目都可以按相机单独配置）
 
-#### General
-- **Support for Replays and FPFC / FPFC toggle out of the box**
-- Decent performance improvements, especially on wall maps
-- FPS cap (And Global FPS limit when you dont have an HMD connected)
-- More options for toggling the visibility of things
-	- Walls can be hidden entirely, not just be made transparent (Useful for side cams)
-	- **Walls can automagically be made visible if you happen to play a modded map**
-	- Hiding Floor(s), Notes, Particles and more
-- Every third person camera can follow or ignore the 360 world rotation, its not a special camera type any more
+#### 通用
+- **开箱即用支持回放（Replays）与 FPFC / FPFC 切换**
+- 明显的性能提升，尤其是在墙体密集的谱面上
+- FPS 上限（以及未连接头显时的全局 FPS 限制）
+- 更多控制物体显示 / 隐藏的选项
+	- 墙体可以完全隐藏，而不只是变透明（侧机位很好用）
+	- **玩模组谱面时，墙体可以自动变为可见**
+	- 可以隐藏地板、音符、粒子等等
+- 每个第三人称相机都可以选择跟随或忽略 360° 世界旋转，它不再是一个特殊相机类型
 
-#### First person cameras
-- Position smoothing ignores the rotation applied by mod maps so that [fast map rotations are actually watchable](https://www.youtube.com/watch?v=Nt7ZL50dYpI)
-- "Force Upright" respects the map rotation, so if a map rotates you upside down your view will be upright in respect to the world rotation
+#### 第一人称相机
+- 位置平滑会忽略模组谱面施加的旋转，因此[快速旋转的谱面也终于能看了](https://www.youtube.com/watch?v=Nt7ZL50dYpI)
+- “强制保持竖直”会尊重谱面旋转：如果谱面把你转成倒立，你的视角相对世界旋转仍然是竖直的
 
-#### Third person cameras
-- Can either be always visible / hidden or hidden just while playing
-- Ingame preview size customizable
+#### 第三人称相机
+- 可以选择始终可见 / 隐藏，或仅在游玩时隐藏
+- 游戏内预览尺寸可自定义
 
-### Changes
+### 变更
 
-#### General
-- The implementation of profiles has changed
+#### 通用
+- 配置方案的实现方式改了
 
-Where as with Camera Plus you have profiles, and cameras associated to them, you now have scenes and can enable or disable any camera on a per-scene basis. Scenes are the menu, when in game, when watching a replay, etc. More details on scenes can be found [HERE](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki/Scenes)
+在 Camera Plus 里有“配置档（profiles）”，相机隶属于配置档；现在变成了“场景（scenes）”，你可以按场景单独启用或禁用任意相机。场景包括：主菜单、游玩中、观看回放中等等。场景的更多细节见[这里](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki/Scenes)
 
-#### Third person cameras
-- When moving third person cameras the preview gets bigger to give you an easier time positioning correctly.
-- Movement scripts
-	- The format of movement scripts was changed to more correctly make it represent what it should be - a list of keyframes instead of a list of movements. Camera Plus movement scripts can still be used and will automatically be converted when you try to first use them
-	- Map rotations (360 / Mod maps) are added onto the movement script to result in the combined movement
-	- You can assign multiple movement scripts to a camera, Camera2 will then always pick a different one at random
+#### 第三人称相机
+- 移动第三人称相机时，预览会变大，方便你更准确地摆位置。
+- 运镜脚本
+	- 运镜脚本的格式改了，现在更准确地表达它本来的含义——一组关键帧，而不是一组移动。Camera Plus 的运镜脚本仍然可用，第一次使用时会被自动转换
+	- 谱面旋转（360° / 模组谱面）会叠加到运镜脚本上，得到最终的合成运动
+	- 一个相机可以指定多个运镜脚本，Camera2 每次会随机挑一个不同的
 
-### Omitted features (For now™)
-- Multiplayer related features
+### 暂未实现的功能（“暂时”™）
+- 多人模式相关功能

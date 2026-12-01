@@ -1,0 +1,958 @@
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/.editorconfig Camera2-zh/.editorconfig
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/.gitignore Camera2-zh/.gitignore
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Camera2.csproj Camera2-zh/Camera2.csproj
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Camera2.sln Camera2-zh/Camera2.sln
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Directory.Build.targets Camera2-zh/Directory.Build.targets
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/LICENSE Camera2-zh/LICENSE
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Plugin.cs Camera2-zh/Plugin.cs
+--- upstream/0.6.118/Plugin.cs	2026-12-01 21:47:50.825336800 +0800
++++ Camera2-zh/Plugin.cs	2026-12-01 22:07:05.696530100 +0800
+@@ -1,3 +69,8 @@
+ 				if(ScoresaberUtil.Reflect())
+ 					SDK.ReplaySources.Register(new ScoresaberUtil.SSReplaySource());
+ 			});
++
++			CjkFontFallback.Init();
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/README.md Camera2-zh/README.md
+--- upstream/0.6.118/README.md	2026-12-01 21:47:50.825840300 +0800
++++ Camera2-zh/README.md	2026-12-01 22:01:23.569804400 +0800
+@@ -1,50 +1,50 @@
+-# Camera2
++# Camera2（简体中文汉化版）
+ 
+-[Camera Plus](https://github.com/Snow1226/CameraPlus) rewritten from scratch with focus on a cleaner, more optimized code base
++[Camera Plus](https://github.com/Snow1226/CameraPlus) 的从零重写版，重点是更干净、更优化的代码基础。
+ 
+-Please see [**The Wiki**](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki) for details on how to properly use / configure Camera2
++关于如何正确使用 / 配置 Camera2，请参阅 [**Wiki**](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki)。
+ 
+-For a "Quickstart guide" that scratches on most of the things that Camera2 can do, see [Fefelands Guide](https://www.youtube.com/watch?v=1ZJFyVqOIrY)!
++想快速上手、了解 Camera2 大部分能力的“快速入门指南”，请看 [Fefeland 的视频](https://www.youtube.com/watch?v=1ZJFyVqOIrY)！
+ 
+-The Game version(s) specific releases are compatible with are mentioned in the Release title (Its obviously possible latest is not supported assuming its been released recently). If you need the plugin for an older version - Grab an older release that fits 🤯
++每个 Release 标题里都会注明它兼容的游戏版本（显然，如果版本刚发布不久，最新版可能还没支持）。如果你需要旧版本游戏的插件——下载一个适配对应版本的旧 Release 就好 🤯
+ 
+-#### You can always find the latest Download in [the releases](https://github.com/kinsi55/CS_BeatSaber_Camera2/releases)
++#### 最新下载地址永远在 [Releases 页面](https://github.com/kinsi55/CS_BeatSaber_Camera2/releases)
+ 
+-![Settings Screenshot](Screenshots/settings.jpg)
++![设置界面截图](Screenshots/settings.jpg)
+ 
+-### New features / improvements (Unless said otherwise, everything configurable per camera)
++### 新功能 / 改进（除非特别说明，所有项目都可以按相机单独配置）
+ 
+-#### General
+-- **Support for Replays and FPFC / FPFC toggle out of the box**
+-- Decent performance improvements, especially on wall maps
+-- FPS cap (And Global FPS limit when you dont have an HMD connected)
+-- More options for toggling the visibility of things
+-	- Walls can be hidden entirely, not just be made transparent (Useful for side cams)
+-	- **Walls can automagically be made visible if you happen to play a modded map**
+-	- Hiding Floor(s), Notes, Particles and more
+-- Every third person camera can follow or ignore the 360 world rotation, its not a special camera type any more
++#### 通用
++- **开箱即用支持回放（Replays）与 FPFC / FPFC 切换**
++- 明显的性能提升，尤其是在墙体密集的谱面上
++- FPS 上限（以及未连接头显时的全局 FPS 限制）
++- 更多控制物体显示 / 隐藏的选项
++	- 墙体可以完全隐藏，而不只是变透明（侧机位很好用）
++	- **玩模组谱面时，墙体可以自动变为可见**
++	- 可以隐藏地板、音符、粒子等等
++- 每个第三人称相机都可以选择跟随或忽略 360° 世界旋转，它不再是一个特殊相机类型
+ 
+-#### First person cameras
+-- Position smoothing ignores the rotation applied by mod maps so that [fast map rotations are actually watchable](https://www.youtube.com/watch?v=Nt7ZL50dYpI)
+-- "Force Upright" respects the map rotation, so if a map rotates you upside down your view will be upright in respect to the world rotation
++#### 第一人称相机
++- 位置平滑会忽略模组谱面施加的旋转，因此[快速旋转的谱面也终于能看了](https://www.youtube.com/watch?v=Nt7ZL50dYpI)
++- “强制保持竖直”会尊重谱面旋转：如果谱面把你转成倒立，你的视角相对世界旋转仍然是竖直的
+ 
+-#### Third person cameras
+-- Can either be always visible / hidden or hidden just while playing
+-- Ingame preview size customizable
++#### 第三人称相机
++- 可以选择始终可见 / 隐藏，或仅在游玩时隐藏
++- 游戏内预览尺寸可自定义
+ 
+-### Changes
++### 变更
+ 
+-#### General
+-- The implementation of profiles has changed
++#### 通用
++- 配置方案的实现方式改了
+ 
+-Where as with Camera Plus you have profiles, and cameras associated to them, you now have scenes and can enable or disable any camera on a per-scene basis. Scenes are the menu, when in game, when watching a replay, etc. More details on scenes can be found [HERE](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki/Scenes)
++在 Camera Plus 里有“配置档（profiles）”，相机隶属于配置档；现在变成了“场景（scenes）”，你可以按场景单独启用或禁用任意相机。场景包括：主菜单、游玩中、观看回放中等等。场景的更多细节见[这里](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki/Scenes)
+ 
+-#### Third person cameras
+-- When moving third person cameras the preview gets bigger to give you an easier time positioning correctly.
+-- Movement scripts
+-	- The format of movement scripts was changed to more correctly make it represent what it should be - a list of keyframes instead of a list of movements. Camera Plus movement scripts can still be used and will automatically be converted when you try to first use them
+-	- Map rotations (360 / Mod maps) are added onto the movement script to result in the combined movement
+-	- You can assign multiple movement scripts to a camera, Camera2 will then always pick a different one at random
++#### 第三人称相机
++- 移动第三人称相机时，预览会变大，方便你更准确地摆位置。
++- 运镜脚本
++	- 运镜脚本的格式改了，现在更准确地表达它本来的含义——一组关键帧，而不是一组移动。Camera Plus 的运镜脚本仍然可用，第一次使用时会被自动转换
++	- 谱面旋转（360° / 模组谱面）会叠加到运镜脚本上，得到最终的合成运动
++	- 一个相机可以指定多个运镜脚本，Camera2 每次会随机挑一个不同的
+ 
+-### Omitted features (For now™)
+-- Multiplayer related features
++### 暂未实现的功能（“暂时”™）
++- 多人模式相关功能
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/SuppressRefereces.targets Camera2-zh/SuppressRefereces.targets
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/manifest.json Camera2-zh/manifest.json
+--- upstream/0.6.118/manifest.json	2026-12-01 21:47:50.839840900 +0800
++++ Camera2-zh/manifest.json	2026-12-01 22:01:23.549915400 +0800
+@@ -4,7 +4,7 @@
+ 	"name": "Camera2",
+ 	"author": "Kinsi55",
+ 	"version": "0.6.118",
+-	"description": "If Camera Plus is so good, why is there no Camera Plus 2?",
++	"description": "如果 Camera Plus 那么好，那为什么没有 Camera Plus 2？—— Camera2 从零重写，为桌面端多机位观赛提供大量高级选项与工具。",
+ 	"gameVersion": "1.40.0",
+ 	"dependsOn": {
+ 		"BSIPA": "^4.3.5",
+@@ -21,4 +21,4 @@
+ 	"conflictsWith": {
+ 		"CameraPlus": ">=4.0.0"
+ 	}
+-}
++}
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/.github/FUNDING.yml Camera2-zh/.github/FUNDING.yml
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/.github/ISSUE_TEMPLATE/bug_report.md Camera2-zh/.github/ISSUE_TEMPLATE/bug_report.md
+--- upstream/0.6.118/.github/ISSUE_TEMPLATE/bug_report.md	2026-12-01 21:47:50.808831600 +0800
++++ Camera2-zh/.github/ISSUE_TEMPLATE/bug_report.md	2026-12-01 22:01:25.732288200 +0800
+@@ -1,12 +1,12 @@
+ ---
+-name: Bug report
+-about: Create a report to help us improve
+-title: Short explanation of the issue goes here
++name: Bug 报告
++about: 创建报告来帮助改进插件
++title: 在这里简短描述问题
+ labels: bug, unconfirmed
+ assignees: ''
+ 
+ ---
+ 
+-Please describe in detail what issue you encounter and potentially why you think it is a bug and not expected behaviour.
++请详细描述你遇到的问题，以及为什么你认为这是 Bug 而不是预期行为。
+ 
+-Additionally, please create a Zip file of your Camera2 config folder and attach it to the issue, thanks!
++另外，请把 Camera2 配置文件夹打包成 Zip 并附加到这个 Issue 里，谢谢！
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/.github/ISSUE_TEMPLATE/feature_request.md Camera2-zh/.github/ISSUE_TEMPLATE/feature_request.md
+--- upstream/0.6.118/.github/ISSUE_TEMPLATE/feature_request.md	2026-12-01 21:47:50.808831600 +0800
++++ Camera2-zh/.github/ISSUE_TEMPLATE/feature_request.md	2026-12-01 22:01:25.751803000 +0800
+@@ -1,10 +1,10 @@
+ ---
+-name: Feature request
+-about: Suggest an idea for a new feature
++name: 功能建议
++about: 提议一个新功能的想法
+ title: ''
+ labels: enhancement
+ assignees: ''
+ 
+ ---
+ 
+-Got an idea for a feature you'd love to see? Please describe in detail what your idea is, why you think it would make sense to add it and possibly provide examples of your use case
++有想要的新功能吗？请详细描述你的想法、为什么你觉得加入它有意义，最好再给出你的使用场景示例。
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Behaviours/Cam.cs Camera2-zh/Behaviours/Cam.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Behaviours/CamPositioner.cs Camera2-zh/Behaviours/CamPositioner.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Behaviours/CamPostprocessor.cs Camera2-zh/Behaviours/CamPostprocessor.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Behaviours/CamerasViewport.cs Camera2-zh/Behaviours/CamerasViewport.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Behaviours/ParentShield.cs Camera2-zh/Behaviours/ParentShield.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Behaviours/PositionableCam.cs Camera2-zh/Behaviours/PositionableCam.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Configuration/CameraBoundsConfig.cs Camera2-zh/Configuration/CameraBoundsConfig.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Configuration/CameraSettings.cs Camera2-zh/Configuration/CameraSettings.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Configuration/MovementScript.cs Camera2-zh/Configuration/MovementScript.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Configuration/SceneSettings.cs Camera2-zh/Configuration/SceneSettings.cs
+--- upstream/0.6.118/Configuration/SceneSettings.cs	2026-12-01 21:47:50.814335100 +0800
++++ Camera2-zh/Configuration/SceneSettings.cs	2026-12-01 22:01:08.665341500 +0800
+@@ -46,7 +46,7 @@
+ 
+ 						File.Move(ConfigUtil.ScenesCfg, $"{ConfigUtil.ScenesCfg}.corrupted");
+ 					} else {
+-						System.Threading.Tasks.Task.Run(() => WinAPI.MessageBox(IntPtr.Zero, "It seems like the Formatting of your Scenes.json is invalid! It was not loaded.\n\nIf you cant figure out how to fix the formatting you can simply delete it which will recreate it on next load", "Camera2", 0x30));
++						System.Threading.Tasks.Task.Run(() => WinAPI.MessageBox(IntPtr.Zero, "你的 Scenes.json 格式有误，未能加载。\n\n如果实在不知道怎么修复，直接删掉它即可，下次加载时会重新生成", "Camera2", 0x30));
+ 						return;
+ 					}
+ 				}
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/DisableSmoothCamera.cs Camera2-zh/HarmonyPatches/DisableSmoothCamera.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/GlobalFPSCap.cs Camera2-zh/HarmonyPatches/GlobalFPSCap.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/HookFPFCToggle.cs Camera2-zh/HarmonyPatches/HookFPFCToggle.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/HookLevelRotation.cs Camera2-zh/HarmonyPatches/HookLevelRotation.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/HookLeveldata.cs Camera2-zh/HarmonyPatches/HookLeveldata.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/HookMultiplayer.cs Camera2-zh/HarmonyPatches/HookMultiplayer.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/HookRoomAdjust.cs Camera2-zh/HarmonyPatches/HookRoomAdjust.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/HookSettingsManager.cs Camera2-zh/HarmonyPatches/HookSettingsManager.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/HookSongStartPause.cs Camera2-zh/HarmonyPatches/HookSongStartPause.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/InitOnMainAvailable.cs Camera2-zh/HarmonyPatches/InitOnMainAvailable.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/NoBloomFix.cs Camera2-zh/HarmonyPatches/NoBloomFix.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/HarmonyPatches/TransparentWalls.cs Camera2-zh/HarmonyPatches/TransparentWalls.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Interfaces/CameraSubSettings.cs Camera2-zh/Interfaces/CameraSubSettings.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Interfaces/Middleware.cs Camera2-zh/Interfaces/Middleware.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Managers/CamManager.cs Camera2-zh/Managers/CamManager.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Managers/MovementScriptManager.cs Camera2-zh/Managers/MovementScriptManager.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Managers/ScenesManager.cs Camera2-zh/Managers/ScenesManager.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Managers/ShaderManager.cs Camera2-zh/Managers/ShaderManager.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Middlewares/FPSLimiter.cs Camera2-zh/Middlewares/FPSLimiter.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Middlewares/Follow360.cs Camera2-zh/Middlewares/Follow360.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Middlewares/ModmapExtensions.cs Camera2-zh/Middlewares/ModmapExtensions.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Middlewares/MovementScriptProcessor.cs Camera2-zh/Middlewares/MovementScriptProcessor.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Middlewares/Multiplayer.cs Camera2-zh/Middlewares/Multiplayer.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Middlewares/Smoothfollow.cs Camera2-zh/Middlewares/Smoothfollow.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Middlewares/VMCAvatar.cs Camera2-zh/Middlewares/VMCAvatar.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/SDK/Cameras.cs Camera2-zh/SDK/Cameras.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/SDK/OverrideToken.cs Camera2-zh/SDK/OverrideToken.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/SDK/ReplaySources.cs Camera2-zh/SDK/ReplaySources.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/SDK/Scenes.cs Camera2-zh/SDK/Scenes.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Screenshots/customScenesExample1.jpg Camera2-zh/Screenshots/customScenesExample1.jpg
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Screenshots/customScenesExample2.jpg Camera2-zh/Screenshots/customScenesExample2.jpg
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Screenshots/customScenesUI.jpg Camera2-zh/Screenshots/customScenesUI.jpg
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Screenshots/movementScriptExample.jpg Camera2-zh/Screenshots/movementScriptExample.jpg
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Screenshots/settings.jpg Camera2-zh/Screenshots/settings.jpg
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Shaders/LuminanceKey.shader Camera2-zh/Shaders/LuminanceKey.shader
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Shaders/MotionBlur.shader Camera2-zh/Shaders/MotionBlur.shader
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Shaders/TexOuline.shader Camera2-zh/Shaders/TexOuline.shader
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Shaders/VolumetricBlit.shader Camera2-zh/Shaders/VolumetricBlit.shader
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Shaders/camera2utils Camera2-zh/Shaders/camera2utils
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/CustomScenesSwitchUI.cs Camera2-zh/UI/CustomScenesSwitchUI.cs
+--- upstream/0.6.118/UI/CustomScenesSwitchUI.cs	2026-12-01 21:47:50.832842100 +0800
++++ Camera2-zh/UI/CustomScenesSwitchUI.cs	2026-12-01 22:01:08.664840600 +0800
+@@ -16,7 +16,7 @@
+ 
+ 		bool exists => ScenesManager.settings.customScenes.ContainsKey(name);
+ 
+-		string name => _name == null ? "Switch to default scene" : _name;
++		string name => _name == null ? "切换到默认场景" : _name;
+ 
+ 		string camCount {
+ 			get {
+@@ -24,12 +25,7 @@
+ 					return "";
+ 
+ 				var c = ScenesManager.settings.customScenes[name].Count;
+-
+-				var s = $"{c} camera";
+-
+-				if(c == 1) return s;
+ 
+-				return s + "s";
++				return $"{c} 个相机";
+ 			}
+ 		}
+ 
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/SpaghettiUI.cs Camera2-zh/UI/SpaghettiUI.cs
+--- upstream/0.6.118/UI/SpaghettiUI.cs	2026-12-01 21:47:50.833340500 +0800
++++ Camera2-zh/UI/SpaghettiUI.cs	2026-12-01 22:01:08.664340000 +0800
+@@ -1,3 +9,7 @@
+ using Camera2.Behaviours;
+ using Camera2.Configuration;
+ using Camera2.Managers;
++using Camera2.Utils;
+@@ -31,7 +32,7 @@
+ 		internal static CustomScenesSwitchUI scenesSwitchUI = new CustomScenesSwitchUI();
+ 
+ 		public static void Init() {
+-			MenuButtons.Instance.RegisterButton(new MenuButton("Camera2", "This is a Camera plugin 2 4Head", ShowFlow, true));
++			MenuButtons.Instance.RegisterButton(new MenuButton("Camera2", "这是一个相机插件 2（4Head）", ShowFlow, true));
+ 
+ 			GameplaySetup.Instance.AddTab("Camera2", "Camera2.UI.Views.customScenesList.bsml", scenesSwitchUI);
+ 		}
+@@ -294,6 +295,13 @@
+ 		[UIAction("SetRenderDistanceNear")] void SetRenderDistanceNear() => cam.settings.farZ = 6f;
+ 		[UIAction("SetRenderDistanceShort")] void SetRenderDistanceShort() => cam.settings.farZ = 10f;
+ 		[UIAction("SetRenderDistanceUnlimited")] void SetRenderDistanceUnlimited() => cam.settings.farZ = 5000f;
++
++		// 下拉框显示中文（BSML 的 formatter 机制），底层枚举值保持不变
++		[UIAction("formatCameraType")] string FormatCameraType(object value) => value is CameraType t ? ZhNames.Of(t) : value?.ToString();
++		[UIAction("formatWorldCamVisibility")] string FormatWorldCamVisibility(object value) => value is WorldCamVisibility v ? ZhNames.Of(v) : value?.ToString();
++		[UIAction("formatWallVisibility")] string FormatWallVisibility(object value) => value is WallVisiblity v ? ZhNames.Of(v) : value?.ToString();
++		[UIAction("formatNoteVisibility")] string FormatNoteVisibility(object value) => value is NoteVisibility v ? ZhNames.Of(v) : value?.ToString();
++		[UIAction("formatAvatarVisibility")] string FormatAvatarVisibility(object value) => value is AvatarVisibility v ? ZhNames.Of(v) : value?.ToString();
+ 
+ 
+ 		private static readonly List<object> types = new List<object> { CameraType.FirstPerson, CameraType.Positionable };
+@@ -307,6 +315,8 @@
+ 		class SceneToggle : NotifiableSettingsObj {
+ 			internal SettingsView host;
+ 			internal SceneTypes type;
++
++			internal string sceneName => ZhNames.Of(type);
+ 
+ 			internal bool val {
+ 				get => ScenesManager.settings.scenes[type].Contains(host.camName);
+@@ -401,7 +411,7 @@
+ 	class CamList : BSMLResourceViewController {
+ 		public override string ResourceName => "Camera2.UI.Views.camList.bsml";
+ 
+-		private readonly string cam2Version = $"Version {Assembly.GetExecutingAssembly().GetName().Version.ToString(3)} by Kinsi55";
++		private readonly string cam2Version = $"版本 {Assembly.GetExecutingAssembly().GetName().Version.ToString(3)} · Kinsi55";
+ 
+ 		[UIComponent("deleteButton")] public NoTransitionsButton deleteButton = null;
+ 		[UIComponent("camList")] public CustomCellListTableData list = null;
+@@ -418,8 +428,8 @@
+ 
+ 			int sceneCount => ScenesManager.settings.scenes.Values.Count(x => x.Contains(name)) + ScenesManager.settings.customScenes.Values.Count(x => x.Contains(name));
+ 
+-			string details => $"{cam.settings.type}, assigned to {sceneCount} {(sceneCount == 1 ? "Scene" : "Scenes")}";
+-			string layerUIText => $"Layer {cam.settings.layer}{(CamManager.cams.Values.Count(x => x.settings.layer == cam.settings.layer) > 1 ? " <color=#d5a145>⚠</color>" : "")}";
++			string details => $"{ZhNames.Of(cam.settings.type)}，已分配到 {sceneCount} 个场景";
++			string layerUIText => $"图层 {cam.settings.layer}{(CamManager.cams.Values.Count(x => x.settings.layer == cam.settings.layer) > 1 ? " <color=#d5a145>⚠</color>" : "")}";
+ 
+ 			[UIComponent("bgContainer")] ImageView bg = null;
+ 
+@@ -474,10 +484,10 @@
+ 			Coordinator.instance.ShowSettingsForCam(cam);
+ 		}
+ 
+-		void AddCamDefault() => AddCam(GetNewCam("Unnamed Camera"));
++		void AddCamDefault() => AddCam(GetNewCam("未命名相机"));
+ 
+ 		void AddCamSideview() {
+-			var cam = CamManager.AddNewCamera("Side View");
++			var cam = CamManager.AddNewCamera("侧视");
+ 
+ 			cam.settings.type = CameraType.Positionable;
+ 			cam.settings.FOV = 75;
+@@ -495,7 +505,7 @@
+ 		}
+ 
+ 		void AddCamBackview() {
+-			var cam = CamManager.AddNewCamera("Back View");
++			var cam = CamManager.AddNewCamera("后视");
+ 
+ 			cam.settings.type = CameraType.Positionable;
+ 			cam.settings.FOV = 42;
+@@ -513,7 +523,7 @@
+ 		}
+ 
+ 		void AddCamThirdperson() {
+-			var cam = GetNewCam("Static Thirdperson");
++			var cam = GetNewCam("静态第三人称");
+ 
+ 			cam.settings.type = CameraType.Positionable;
+ 			cam.settings.FOV = 75;
+@@ -524,7 +534,7 @@
+ 		}
+ 
+ 		void AddCamAvatarFaceCam() {
+-			var cam = GetNewCam("Facecam");
++			var cam = GetNewCam("面部相机");
+ 
+ 			cam.settings.type = CameraType.FirstPerson;
+ 			cam.settings.FOV = 75;
+@@ -567,9 +577,9 @@
+ 		[UIComponent("sponsorsText")] CurvedTextMeshPro sponsorsText = null;
+ 		void OpenSponsorsLink() => Process.Start("https://github.com/sponsors/kinsi55");
+ 		void OpenSponsorsModal() {
+-			sponsorsText.text = "Loading...";
++			sponsorsText.text = "加载中...";
+ 			Task.Run(() => {
+-				string desc = "Failed to load";
++				string desc = "加载失败";
+ 				try {
+ 					desc = (new WebClient()).DownloadString("http://kinsi.me/sponsors/bsout.php");
+ 				} catch { }
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/Views/camList.bsml Camera2-zh/UI/Views/camList.bsml
+--- upstream/0.6.118/UI/Views/camList.bsml	2026-12-01 21:47:50.833842700 +0800
++++ Camera2-zh/UI/Views/camList.bsml	2026-12-01 22:01:47.093412500 +0800
+@@ -1,16 +1,16 @@
+ ﻿<vertical xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://raw.githubusercontent.com/monkeymanboy/BSML-Docs/gh-pages/BSMLSchema.xsd'>
+ 	<horizontal bg='panel-top-gradient' anchor-min-y='-1'>
+-		<text text='Cameras' align='Center'></text>
++		<text text='相机列表' align='Center'></text>
+ 	</horizontal>
+ 	<horizontal>
+ 		<vertical preferred-width='27'>
+-			<button click-event='addCamModal' text='Add Camera' horizontal-fit='Unconstrained'/>
+-			<button id='deleteButton' click-event='showDelConf' text='Delete Camera' hover-hint='You will FC your next Song and get a PB OkayChamp' horizontal-fit='Unconstrained'/>
+-			<button click-event='showViewrectModal' on-click='UnlockCamPosTab' text='Move Display' horizontal-fit='Unconstrained'/>
+-			<button text='Camera2 Wiki' on-click='ShowWiki' click-event='showLinkInfoModal' pad-top='13' horizontal-fit='Unconstrained'/>
+-			<button text='Github' on-click='ShowGithub' click-event='showLinkInfoModal' hover-hint='Report bugs!' horizontal-fit='Unconstrained'/>
++			<button click-event='addCamModal' text='添加相机' horizontal-fit='Unconstrained'/>
++			<button id='deleteButton' click-event='showDelConf' text='删除相机' hover-hint='祝你下一首歌 FC 并刷新 PB OkayChamp' horizontal-fit='Unconstrained'/>
++			<button click-event='showViewrectModal' on-click='UnlockCamPosTab' text='移动显示窗口' horizontal-fit='Unconstrained'/>
++			<button text='Camera2 百科' on-click='ShowWiki' click-event='showLinkInfoModal' pad-top='13' horizontal-fit='Unconstrained'/>
++			<button text='GitHub' on-click='ShowGithub' click-event='showLinkInfoModal' hover-hint='反馈 Bug！' horizontal-fit='Unconstrained'/>
+ 			<text text="~cam2Version" align="Center" font-size="3" font-color="#CC6E3B"/>
+-			<clickable-text text='♥ Donate' font-size="4" align="Center" click-event="OpenSponsorModal" on-click="OpenSponsorsModal"/>
++			<clickable-text text='♥ 赞助' font-size='4' align='Center' click-event="OpenSponsorModal" on-click="OpenSponsorsModal"/>
+ 			
+ 			<!--<button on-click='AddCam' text='Up Layer'></button>-->
+ 		</vertical>
+@@ -31,8 +31,8 @@
+ 			<page-button event-click='camList#PageUp' direction='Up' pref-height='3' pref-width='4'/>
+ 			<horizontal child-control-height='false' child-align='MiddleCenter'>
+ 				<vertical preferred-height='20' vertical-fit='PreferredSize'>
+-					<button text='+' on-click='LayerIncrease' hover-hint='Increase the Layer the selected Camera is on'/>
+-					<button text='-' on-click='LayerDecrease' hover-hint='Decrease the Layer the selected Camera is on'/>
++					<button text='+' on-click='LayerIncrease' hover-hint='提高所选相机的图层'/>
++					<button text='-' on-click='LayerDecrease' hover-hint='降低所选相机的图层'/>
+ 				</vertical>
+ 			</horizontal>
+ 			<page-button event-click='camList#PageDown' direction='Down' pref-height='3' pref-width='4'/>
+@@ -41,10 +41,10 @@
+ 	
+ 	<modal clickerino-offerino-closerino='true' move-to-center='true' hide-event='closeDelConf' show-event='showDelConf' size-delta-x='70' size-delta-y='30'>
+ 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize' pad='8'>
+-			<text text='Do you really want to delete this Camera?'/>
++			<text text='确定要删除这个相机吗？'/>
+ 			<horizontal spacing='10' pad-top='4'>
+-				<primary-button on-click='DeleteCam' text='Yes' click-event='closeDelConf'/>
+-				<button text='Cancel' click-event='closeDelConf'/>
++				<primary-button on-click='DeleteCam' text='是' click-event='closeDelConf'/>
++				<button text='取消' click-event='closeDelConf'/>
+ 			</horizontal>
+ 		</vertical>
+ 	</modal>
+@@ -53,31 +53,31 @@
+ 		<vertical preferred-width='72' vertical-fit='PreferredSize' pad-left='2' pad-right='2' spacing='2'>
+ 			<horizontal pad-bottom='2' pad-top='1'>
+ 				<horizontal bg='panel-top-gradient'>
+-					<text text='Camera2 - Add camera from template' align='Center' font-size='4'/>
++					<text text='Camera2 - 从模板添加相机' align='Center' font-size='4'/>
+ 				</horizontal>
+ 			</horizontal>
+ 			<vertical spacing='1.5' pad-bottom='2' preferred-width='60'>
+-				<primary-button on-click='AddCamDefault' text='Default / Unconfigured' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
+-				<primary-button on-click='AddCamSideview' text='Side view / Swing cam' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
+-				<primary-button on-click='AddCamBackview' text='Back view / "Cut cam"' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
+-				<primary-button on-click='AddCamThirdperson' text='Static Thirdperson' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
+-				<primary-button on-click='AddCamAvatarFaceCam' text='"Facecam" (For Avatars)' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
++				<primary-button on-click='AddCamDefault' text='默认 / 未配置' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
++				<primary-button on-click='AddCamSideview' text='侧视 / 挥砍视角' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
++				<primary-button on-click='AddCamBackview' text='后视 / 「切割视角」' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
++				<primary-button on-click='AddCamThirdperson' text='静态第三人称' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
++				<primary-button on-click='AddCamAvatarFaceCam' text='「面部相机」（虚拟形象用）' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
+ 			</vertical>
+-			<button text='Cancel' click-event='closeAddModal'/>
++			<button text='取消' click-event='closeAddModal'/>
+ 		</vertical>
+ 	</modal>
+ 	
+ 	<modal clickerino-offerino-closerino='true' move-to-center='true' hide-event='closeLinkInfoModal' show-event='showLinkInfoModal' size-delta-x='60' size-delta-y='25'>
+ 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize' pad='8'>
+-			<text text='A link has been opened on your desktop' align='Center'/>
+-			<primary-button text='OK' click-event='closeLinkInfoModal' pad-top='4'/>
++			<text text='已在桌面打开链接' align='Center'/>
++			<primary-button text='确定' click-event='closeLinkInfoModal' pad-top='4'/>
+ 		</vertical>
+ 	</modal>
+ 
+ 	<modal clickerino-offerino-closerino='true' move-to-center='true' hide-event='closeViewrectModal' show-event='showViewrectModal' size-delta-x='80' size-delta-y='45'>
+ 		<vertical preferred-width='90' vertical-fit='PreferredSize' pad='8'>
+-			<text align='Center' word-wrapping="true" text='Changing the size / position of a camera screen is done on the desktop window by dragging out the corners of a cameras view. If you *really* want to do it from ingame however, clicking this button unlocked a secret settings tab ("Display") where you can do that in a crude way'/>
+-			<primary-button text='OK' click-event='closeViewrectModal' pad-top='4'/>
++			<text align='Center' word-wrapping="true" text='调整相机画面的大小 / 位置，可以在桌面窗口里拖拽相机画面的四角来完成。如果你*真的*想直接在游戏里调，点这个按钮会解锁一个隐藏的设置标签页（「显示」），可以用比较简陋的方式调整'/>
++			<primary-button text='确定' click-event='closeViewrectModal' pad-top='4'/>
+ 		</vertical>
+ 	</modal>
+ 
+@@ -85,18 +85,18 @@
+ 		<vertical preferred-width='80' vertical-fit='PreferredSize' pad-left='2' pad-right='2' spacing='2' child-expand-width='true'>
+ 			<horizontal pad-bottom='2' pad-top='1'>
+ 				<horizontal bg='panel-top-gradient'>
+-					<text text='Camera2 - Sponsors' align='Center' font-size='4'/>
++					<text text='Camera2 - 赞助者' align='Center' font-size='4'/>
+ 				</horizontal>
+ 			</horizontal>
+-			<text text='Are you enjoying my stuff and want to support me?' align='Center'/>
++			<text text='喜欢我的作品，想支持我吗？' align='Center'/>
+ 			<horizontal>
+-				<primary-button text='Open Website on Desktop' on-click='OpenSponsorsLink'/>
+-				<button text='Close' click-event='CloseSponsorModal'/>
++				<primary-button text='在桌面打开网站' on-click='OpenSponsorsLink'/>
++				<button text='关闭' click-event='CloseSponsorModal'/>
+ 			</horizontal>
+-			<text text='Current sponsors' align='Center'/>
++			<text text='当前赞助者' align='Center'/>
+ 			<vertical horizontal-fit='Unconstrained' vertical-fit='Unconstrained' preferred-height='45'>
+-				<text-page id='sponsorsText' text='Loading...'/>
++				<text-page id='sponsorsText' text='加载中...'/>
+ 			</vertical>
+ 		</vertical>
+ 	</modal>
+-</vertical>
++</vertical>
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/Views/camPreview.bsml Camera2-zh/UI/Views/camPreview.bsml
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/Views/camSettings.bsml Camera2-zh/UI/Views/camSettings.bsml
+--- upstream/0.6.118/UI/Views/camSettings.bsml	2026-12-01 21:47:50.834340700 +0800
++++ Camera2-zh/UI/Views/camSettings.bsml	2026-12-01 22:00:06.203070400 +0800
+@@ -1,174 +1,174 @@
+ ﻿<vertical child-control-height='false' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://raw.githubusercontent.com/monkeymanboy/BSML-Docs/gh-pages/BSMLSchema.xsd'>
+ 	<tab-selector tab-tag='tabs' id='tabSelector'/>
+ 
+-	<tab tags='tabs' tab-name='General'>
++	<tab tags='tabs' tab-name='常规'>
+ 		<modifier-container child-expand-width='true' horizontal-fit='PreferredSize'>
+-			<string-setting text='Camera Name' value='camName' bind-value='true' apply-on-change='true'/>
+-			<dropdown-list-setting text='Camera Type' value='type' choices='types' bind-value='true' apply-on-change='true'/>
+-			<slider-setting text='Field of View' min='3' max='140' increment='0.01' value='FOV' bind-value='true' apply-on-change='true'/>
+-			<slider-setting text='Render Scale' min='0.2' max='3' increment='0.1' value='renderScale' bind-value='true' apply-on-change='true'/>
+-			<list-setting text='Anti Aliasing' value='antiAliasing' choices='antiAliasingLevels' bind-value='true' apply-on-change='true'/>
++			<string-setting text='相机名称' value='camName' bind-value='true' apply-on-change='true'/>
++			<dropdown-list-setting text='相机类型' value='type' choices='types' formatter='formatCameraType' bind-value='true' apply-on-change='true'/>
++			<slider-setting text='视野（FOV）' min='3' max='140' increment='0.01' value='FOV' bind-value='true' apply-on-change='true'/>
++			<slider-setting text='渲染缩放' min='0.2' max='3' increment='0.1' value='renderScale' bind-value='true' apply-on-change='true'/>
++			<list-setting text='抗锯齿' value='antiAliasing' choices='antiAliasingLevels' bind-value='true' apply-on-change='true'/>
+ 			
+-			<dropdown-list-setting id='worldcamVisibilityInput' text='Ingame Cam Visibility' value='worldCamVisibility' choices='worldCamVisibilities' bind-value='true' apply-on-change='true'/>
+-			<slider-setting id='previewSizeSlider' text='Ingame preview size' min='0.3' max='3' increment='0.1' value='previewSize' bind-value='true' apply-on-change='true'/>
+-			<slider-setting id='zOffsetSlider' text='Z Offset' min='-2' max='0.5' increment='0.1' value='zOffset' bind-value='true' apply-on-change='true'/>
+-			<slider-setting id='xRotationSlider' text='X Rotation Offset (Pitch)' min='-45' max='45' increment='0.5' value='xRotation' bind-value='true' apply-on-change='true'
+-				hover-hint='If you tend to tilt your head down / up a lot while playing you can use this to make the desktop view look more forward'
++			<dropdown-list-setting id='worldcamVisibilityInput' text='游戏内相机显示' value='worldCamVisibility' choices='worldCamVisibilities' formatter='formatWorldCamVisibility' bind-value='true' apply-on-change='true'/>
++			<slider-setting id='previewSizeSlider' text='游戏内预览尺寸' min='0.3' max='3' increment='0.1' value='previewSize' bind-value='true' apply-on-change='true'/>
++			<slider-setting id='zOffsetSlider' text='Z 轴偏移' min='-2' max='0.5' increment='0.1' value='zOffset' bind-value='true' apply-on-change='true'/>
++			<slider-setting id='xRotationSlider' text='X 轴旋转偏移（俯仰）' min='-45' max='45' increment='0.5' value='xRotation' bind-value='true' apply-on-change='true'
++				hover-hint='如果你游玩时习惯性地大幅低头 / 抬头，可以用这个把桌面视角调得更偏向正前方'
+ 			/>
+-			<checkbox id='pivotingOffsetToggle' text='Pivoting Firstperson Offset' value='misc_pivotingOffset' bind-value='true' apply-on-change='true'
+-				hover-hint='Turning this off changes the offset to be absolute (Like it works in Camera Plus) instead of pivoting around the head position. Both have their advantages and disadvantages'
++			<checkbox id='pivotingOffsetToggle' text='第一人称枢轴偏移' value='misc_pivotingOffset' bind-value='true' apply-on-change='true'
++				hover-hint='关闭后会变成绝对偏移（和 Camera Plus 的行为一致），而不是绕头部位置旋转。两种方式各有优缺点'
+ 			/>
+-			<checkbox text='Lock Desktop screen position / size' value='viewRect_isLocked' bind-value='true' apply-on-change='true'
+-				hover-hint='Locks the position / size of the Cameras screen (Unless you are not editing its settings) to prevent accidental changes'
++			<checkbox text='锁定桌面窗口位置 / 尺寸' value='viewRect_isLocked' bind-value='true' apply-on-change='true'
++				hover-hint='锁定相机画面在桌面窗口中的位置 / 尺寸（正在编辑其设置时除外），防止误触改动'
+ 			/>
+ 		</modifier-container>
+ 	</tab>
+ 	
+-	<tab tags='tabs' tab-name='Visibility'>
++	<tab tags='tabs' tab-name='可见性'>
+ 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize' pad-top='3'>
+ 			<modifier-container child-expand-width='true' horizontal-fit='PreferredSize'>
+-				<dropdown-list-setting text='Walls' value="visibility_Walls" choices='visibilities_Walls' bind-value='true' apply-on-change='true'/>
+-				<dropdown-list-setting text='Notes' value="visibility_Notes" choices='visibilities_Notes' bind-value='true' apply-on-change='true'/>
+-				<dropdown-list-setting text='Avatar' value="visibility_Avatar" choices='visibilities_Avatar' bind-value='true' apply-on-change='true'/>
+-				<checkbox text='Debris' value='visibility_Debris' bind-value='true' apply-on-change='true'/>
+-				<checkbox text='Cut Particles' value='visibility_CutParticles' bind-value='true' apply-on-change='true'/>
++				<dropdown-list-setting text='墙体' value="visibility_Walls" choices='visibilities_Walls' formatter='formatWallVisibility' bind-value='true' apply-on-change='true'/>
++				<dropdown-list-setting text='音符' value="visibility_Notes" choices='visibilities_Notes' formatter='formatNoteVisibility' bind-value='true' apply-on-change='true'/>
++				<dropdown-list-setting text='虚拟形象' value="visibility_Avatar" choices='visibilities_Avatar' formatter='formatAvatarVisibility' bind-value='true' apply-on-change='true'/>
++				<checkbox text='碎块' value='visibility_Debris' bind-value='true' apply-on-change='true'/>
++				<checkbox text='切割粒子' value='visibility_CutParticles' bind-value='true' apply-on-change='true'/>
+ 				<checkbox text='UI' value='visibility_UI' bind-value='true' apply-on-change='true'/>
+-				<checkbox text='Floor' value='visibility_Floor' bind-value='true' apply-on-change='true'/>
+-				<checkbox text='Sabers' value='visibility_Sabers' bind-value='true' apply-on-change='true'/>
+-				<checkbox text='Everything Else' value='visibility_EverythingElse' bind-value='true' apply-on-change='true'/>
++				<checkbox text='地板' value='visibility_Floor' bind-value='true' apply-on-change='true'/>
++				<checkbox text='光剑' value='visibility_Sabers' bind-value='true' apply-on-change='true'/>
++				<checkbox text='其他所有' value='visibility_EverythingElse' bind-value='true' apply-on-change='true'/>
+ 			</modifier-container>
+ 			<horizontal pad-top='2' preferred-width='90' horizontal-fit='PreferredSize'>
+ 				<horizontal>
+-					<text text='Set Render Distance' font-size='3'/>
++					<text text='渲染距离' font-size='3'/>
+ 				</horizontal>
+ 				<horizontal>
+-					<button text='Near (6)' on-click='SetRenderDistanceNear'/>
+-					<button text='Short (10)' on-click='SetRenderDistanceShort'/>
+-					<button text='Unlimited' on-click='SetRenderDistanceUnlimited'/>
++					<button text='近 (6)' on-click='SetRenderDistanceNear'/>
++					<button text='短 (10)' on-click='SetRenderDistanceShort'/>
++					<button text='无限' on-click='SetRenderDistanceUnlimited'/>
+ 				</horizontal>
+ 			</horizontal>
+ 		</vertical>
+ 	</tab>
+ 	
+-	<tab tags='tabs' tab-name='Smoothing' id='smoothfollowTab'>
++	<tab tags='tabs' tab-name='平滑' id='smoothfollowTab'>
+ 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize'>
+ 			<modifier-container child-expand-width='true'>
+-				<checkbox text='Force Upright' value='smoothFollow_forceUpright' bind-value='true' apply-on-change='true' 
+-						  hover-hint='Ignores / prevents sideways rotation of the camera'
++				<checkbox text='强制保持竖直' value='smoothFollow_forceUpright' bind-value='true' apply-on-change='true' 
++						  hover-hint='忽略 / 阻止相机的侧向旋转'
+ 				/>
+-				<checkbox text='Follow Replay Position' value='smoothFollow_followReplayPosition' bind-value='true' apply-on-change='true'
+-						  hover-hint='When watching a replay follow the Replay head position instead of the current HMD one'
++				<checkbox text='跟随回放位置' value='smoothFollow_followReplayPosition' bind-value='true' apply-on-change='true'
++						  hover-hint='观看回放时，跟随回放中的头部位置，而不是当前头显的位置'
+ 				/>
+-				<slider-setting text='Position Smoothing *' min='0.1' max='50' increment='0.1' value='smoothFollow_position' bind-value='true' apply-on-change='true'/>
+-				<slider-setting text='Rotation Smoothing *' min='0.1' max='50' increment='0.1' value='smoothFollow_rotation' bind-value='true' apply-on-change='true'/>
++				<slider-setting text='位置平滑 *' min='0.1' max='50' increment='0.1' value='smoothFollow_position' bind-value='true' apply-on-change='true'/>
++				<slider-setting text='旋转平滑 *' min='0.1' max='50' increment='0.1' value='smoothFollow_rotation' bind-value='true' apply-on-change='true'/>
+ 			</modifier-container>
+-			<text text="* Lower value = More smoothing" color="#CCC" font-size="3" align="Center"></text>
++			<text text="* 数值越低 = 平滑越强" color="#CCC" font-size="3" align="Center"></text>
+ 		</vertical>
+ 	</tab>
+ 	
+-	<tab tags='tabs' tab-name='Modmaps'>
++	<tab tags='tabs' tab-name='模组谱面'>
+ 		<modifier-container child-expand-width='true' horizontal-fit='PreferredSize'>
+-			<checkbox id='modmapExt_moveWithMapCheckbox' text='Follow Map movement' value='modmapExt_moveWithMap' bind-value='true' apply-on-change='true'
+-					  hover-hint='Make the Camera follow the Map movement / rotation'
++			<checkbox id='modmapExt_moveWithMapCheckbox' text='跟随谱面移动' value='modmapExt_moveWithMap' bind-value='true' apply-on-change='true'
++					  hover-hint='让相机跟随谱面的移动 / 旋转'
+ 			/>
+-			<checkbox text='Auto-Visible Walls' value='modmapExt_autoOpaqueWalls' bind-value='true' apply-on-change='true'
+-					  hover-hint='When playing a modded Map automatically make the Walls opaque for this Camera'
++			<checkbox text='自动显示墙体' value='modmapExt_autoOpaqueWalls' bind-value='true' apply-on-change='true'
++					  hover-hint='游玩模组谱面时，自动为这个相机把墙体变为不透明'
+ 			/>
+-			<checkbox text='Auto-Hide HUD' value='modmapExt_autoHideHUD' bind-value='true' apply-on-change='true'
+-					  hover-hint='When playing a modded Map automatically hide the HUD for this Camera'
++			<checkbox text='自动隐藏 HUD' value='modmapExt_autoHideHUD' bind-value='true' apply-on-change='true'
++					  hover-hint='游玩模组谱面时，自动为这个相机隐藏 HUD'
+ 			/>
+ 		</modifier-container>
+ 	</tab>
+ 	
+-	<tab tags='tabs' tab-name='360/90' id='follow360Tab'>
++	<tab tags='tabs' tab-name='360°/90°' id='follow360Tab'>
+ 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize'>
+ 			<modifier-container child-expand-width='true' horizontal-fit='PreferredSize'>
+-				<checkbox text='Enabled' value='follow360_moveWithMap' bind-value='true' apply-on-change='true'
+-						  hover-hint='Makes it so the Camera follows the Map rotation in 90/360 levels'
++				<checkbox text='启用' value='follow360_moveWithMap' bind-value='true' apply-on-change='true'
++						  hover-hint='让相机在 90°/360° 谱面中跟随地图旋转'
+ 				/>
+-				<slider-setting text='Rotation Smoothing *' min='0.1' max='50' increment='0.1' value='follow360_smoothing' bind-value='true' apply-on-change='true'/>
++				<slider-setting text='旋转平滑 *' min='0.1' max='50' increment='0.1' value='follow360_smoothing' bind-value='true' apply-on-change='true'/>
+ 			</modifier-container>
+-			<text text="* Lower value = More smoothing" color="#CCC" font-size="3" align="Center"/>
++			<text text="* 数值越低 = 平滑越强" color="#CCC" font-size="3" align="Center"/>
+ 		</vertical>
+ 	</tab>
+ 	
+-	<tab tags='tabs' tab-name='Scenes' horizontal-fit='PreferredSize'>
++	<tab tags='tabs' tab-name='场景' horizontal-fit='PreferredSize'>
+ 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize' spacing='5' >
+ 			<horizontal preferred-width="90">
+ 				<text color="#CCC" font-size="4" align="Center" word-wrapping="true"
+-					text="ⓘ To get a detailed explanation of how Scenes work and how to use them correctly please check out the Wiki linked in the left panel. The usage / possibility of custom scenes is also outlined there"
++					text="ⓘ 想了解场景的工作原理和正确用法，请查看左侧面板里链接的 Wiki，自定义场景的用法 / 可能性也在那里有说明"
+ 				/>
+ 			</horizontal>
+ 			<horizontal preferred-width="110" child-expand-width='true'>
+ 				<grid cell-size-x='46' cell-size-y='6' spacing-x='7' spacing-y='2' child-align='MiddleCenter'>
+ 					<macro.for-each items='scenes'>
+-						<checkbox text='~type' value='val' bind-value='true' apply-on-change='true' font-align='MidlineRight'/>
++						<checkbox text='~sceneName' value='val' bind-value='true' apply-on-change='true' font-align='MidlineRight'/>
+ 					</macro.for-each>
+ 				</grid>
+ 			</horizontal>
+ 		</vertical>
+ 	</tab>
+ 
+-	<tab tags='tabs' tab-name='Effects'>
++	<tab tags='tabs' tab-name='特效'>
+ 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize'>
+ 			<modifier-container child-expand-width='true' horizontal-fit='PreferredSize' pad-bottom='5'>
+ 				<horizontal preferred-width="90">
+ 					<text color="#EEC" font-size="4" align="Center" word-wrapping="true"
+-						text="⚠ Having Smoke on in the Graphics settings can cause issues"
++						text="⚠ 在画面设置里开启烟雾（Smoke）可能会导致问题"
+ 					/>
+ 				</horizontal>
+ 				<horizontal preferred-width="90">
+ 					<text color="#CCC" font-size="4" align="Center" word-wrapping="true"
+-						text="ⓘ The ingame Preview of Cameras does not have transparency. To see the full Effect check the desktop view"
++						text="ⓘ 游戏内的相机预览不显示透明效果。要看到完整效果请查看桌面窗口"
+ 					/>
+ 				</horizontal>
+ 				<horizontal preferred-width="90" pad-bottom="5">
+ 					<text color="#CCC" font-size="4" align="Center" word-wrapping="true"
+-						text="ⓘ You can shorten the Render Distance limit of this Camera in the Visibility Tab to, depending on your intended use, improve the transparency"
++						text="ⓘ 你可以在「可见性」标签页里缩短这个相机的渲染距离上限，视用途不同可以改善透明效果"
+ 					/>
+ 				</horizontal>
+-				<checkbox text='Force Depth Texture' value='postprocessing_forceDepthTexture' bind-value='true' apply-on-change='true'
+-					hover-hint='Forces a Depthtexture to be rendered for this Camera, even if your Graphic settings dont need it (Only Smoke needs it). Used by Transparency to better decide what should be transparent'
++				<checkbox text='强制深度贴图' value='postprocessing_forceDepthTexture' bind-value='true' apply-on-change='true'
++					hover-hint='强制为这个相机渲染深度贴图，即使你的画面设置并不需要（只有烟雾需要）。透明度功能用它来更准确地判断哪些物体应该透明'
+ 				/>
+-				<slider-setting text='Transparency Threshold *' min='0' max='79.5' increment='0.5' value='postprocessing_transparencyThreshold' bind-value='true' apply-on-change='true'/>
++				<slider-setting text='透明度阈值 *' min='0' max='79.5' increment='0.5' value='postprocessing_transparencyThreshold' bind-value='true' apply-on-change='true'/>
+ 			</modifier-container>
+-			<text text="* Higher = More Transparent, 0 = Off" color="#CCC" font-size="3" align="Center"/>
++			<text text="* 数值越高 = 越透明，0 = 关闭" color="#CCC" font-size="3" align="Center"/>
+ 		</vertical>
+ 	</tab>
+ 
+-	<tab tags='tabs' tab-name='Misc'>
++	<tab tags='tabs' tab-name='杂项'>
+ 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize' spacing='5'>
+ 			<horizontal preferred-width="90">
+ 				<text color="#CCC" font-size="3.6" align="Center" word-wrapping="true"
+-					text="ⓘ These are settings which normally would only be configurable via the config because I dont want them to clutter the UI, but now they live here"
++					text="ⓘ 这些设置原本只能改配置文件（因为不想让界面太杂乱），现在它们被放在这里"
+ 				/>
+ 			</horizontal>
+ 			<modifier-container child-expand-width='true' horizontal-fit='PreferredSize'>
+-				<checkbox text='Use Orthographic projection' value='misc_orthographic' bind-value='true' apply-on-change='true'
+-					hover-hint='Makes the Camera use an orthographic projection instead of perspective. The FOV is still used to configure the "FOV" (orthographic size)'
++				<checkbox text='使用正交投影' value='misc_orthographic' bind-value='true' apply-on-change='true'
++					hover-hint='让相机使用正交投影而不是透视投影。FOV 仍然用来配置视野（正交尺寸）'
+ 				/>
+-				<checkbox text='Attach to Spectating Plattform (MP)' value='multiplayer_followSpectatorPlattform' bind-value='true' apply-on-change='true'
+-					hover-hint="When spectating, should this Camera attach / follow the Plattform you're on or not"
++				<checkbox text='附着到观战平台（MP）' value='multiplayer_followSpectatorPlattform' bind-value='true' apply-on-change='true'
++					hover-hint="观战时，这个相机是否附着 / 跟随你所在的平台"
+ 				/>
+-				<checkbox text='Enable Movementscript in Menu' value='misc_MovementScript_enableInMenu' bind-value='true' apply-on-change='true'
+-					hover-hint='If the Camera has a Movement Script assigned this will make it so it doesnt run just while in Songs but also while in the Menu'
++				<checkbox text='在菜单中启用运镜脚本' value='misc_MovementScript_enableInMenu' bind-value='true' apply-on-change='true'
++					hover-hint='若相机已指定运镜脚本，开启后它不仅在歌曲中运行，在菜单中也会运行'
+ 				/>
+ 				<horizontal preferred-width="90" pad-top="3">
+ 					<text color="#EEC" font-size="4" align="Center" word-wrapping="true"
+-						text="⚠ Do not set a FPS limit unless you either absolutely need to, or understand the consequences. Check the Camera Configuration Wiki page for more details."
++						text="⚠ 除非你确实需要，或者清楚后果，否则不要设置 FPS 上限。详情请查看相机配置 Wiki 页面。"
+ 					/>
+ 				</horizontal>
+-				<slider-setting text='FPS Limit (0 = off)' min='0' max='240' increment='1' integer-only='true' value='fpsLimit' bind-value='true' apply-on-change='true'/>
++				<slider-setting text='FPS 上限（0 = 关闭）' min='0' max='240' increment='1' integer-only='true' value='fpsLimit' bind-value='true' apply-on-change='true'/>
+ 			</modifier-container>
+ 		</vertical>
+ 	</tab>
+ 
+-	<tab tags='tabs' tab-name='Display' horizontal-fit='PreferredSize' id='viewRectTab'>
++	<tab tags='tabs' tab-name='显示' horizontal-fit='PreferredSize' id='viewRectTab'>
+ 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize'>
+-			<slider-setting text='X Position (Lower Left corner)' min='0' max='1' increment='0.02' value='viewRect_x' bind-value='true' apply-on-change='true'/>
+-			<slider-setting text='Y Position (Lower Left corner)' min='0' max='1' increment='0.02' value='viewRect_y' bind-value='true' apply-on-change='true'/>
+-			<slider-setting text='Width' min='0.04' max='1' increment='0.02' value='viewRect_width' bind-value='true' apply-on-change='true'/>
+-			<slider-setting text='Height' min='0.04' max='1' increment='0.02' value='viewRect_height' bind-value='true' apply-on-change='true'/>
++			<slider-setting text='X 位置（左下角）' min='0' max='1' increment='0.02' value='viewRect_x' bind-value='true' apply-on-change='true'/>
++			<slider-setting text='Y 位置（左下角）' min='0' max='1' increment='0.02' value='viewRect_y' bind-value='true' apply-on-change='true'/>
++			<slider-setting text='宽度' min='0.04' max='1' increment='0.02' value='viewRect_width' bind-value='true' apply-on-change='true'/>
++			<slider-setting text='高度' min='0.04' max='1' increment='0.02' value='viewRect_height' bind-value='true' apply-on-change='true'/>
+ 		</vertical>
+ 	</tab>
+-</vertical>
++</vertical>
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/UI/Views/customScenesList.bsml Camera2-zh/UI/Views/customScenesList.bsml
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/BloomShite.cs Camera2-zh/Utils/BloomShite.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj Camera2-zh/Utils/CjkFontFallback.cs upstream/0.6.118/Utils/CjkFontFallback.cs
+--- Camera2-zh/Utils/CjkFontFallback.cs	2026-12-01 22:00:52.795265400 +0800
++++ upstream/0.6.118/Utils/CjkFontFallback.cs
+@@ -1,102 +1,0 @@
+-using BeatSaberMarkupLanguage;
+-using BeatSaberMarkupLanguage.Util;
+-using IPA.Utilities.Async;
+-using System;
+-using System.Linq;
+-using System.Threading.Tasks;
+-using TMPro;
+-
+-namespace Camera2.Utils {
+-	/// <summary>
+-	/// 中文字体兜底。
+-	///
+-	/// BSML 1.12.x 在初始化时会把游戏自带的中日韩 fallback 字体
+-	/// （NotoSansJP / NotoSansKR / SourceHanSansCN）从主字体上移除，只补一个
+-	/// Segoe UI；而 Segoe UI 不含中文字形。结果是插件界面里的中文会变成方块。
+-	///
+-	/// 这里在系统字体加载完成、主菜单出现之后，把 Windows 自带的中文字体
+-	/// （微软雅黑 / 宋体等）挂到 BSML 主字体的 fallback 链上，保证中文可显示。
+-	/// 任何一步失败都只写日志，绝不抛异常、不影响插件加载。
+-	/// </summary>
+-	internal static class CjkFontFallback {
+-		private static readonly string[] CandidateFamilies = {
+-			"Microsoft YaHei UI",
+-			"Microsoft YaHei",
+-			"Microsoft JhengHei UI",
+-			"SimSun",
+-		};
+-
+-		private const int MaxAttempts = 300;
+-		private const int RetryDelayMs = 100;
+-
+-		internal static void Init() {
+-			Task.Run(ApplyWhenReadyAsync);
+-		}
+-
+-		private static async Task ApplyWhenReadyAsync() {
+-			try {
+-				await FontManager.AsyncLoadSystemFonts();
+-			} catch(Exception ex) {
+-				Plugin.Log?.Warn($"CJK font fallback: 系统字体加载失败：{ex.Message}");
+-				return;
+-			}
+-
+-			try {
+-				await MainMenuAwaiter.WaitForMainMenuAsync();
+-			} catch(Exception ex) {
+-				Plugin.Log?.Warn($"CJK font fallback: 等待主菜单失败：{ex.Message}");
+-				return;
+-			}
+-
+-			// BSML 在主菜单初始化后才会把 MainTextFont 赋值，这里轮询等它就绪。
+-			for(int attempt = 0; attempt < MaxAttempts; attempt++) {
+-				try {
+-					bool done = await UnityMainThreadTaskScheduler.Factory.StartNew(ApplyOnMainThread);
+-					if(done)
+-						return;
+-				} catch(Exception ex) {
+-					Plugin.Log?.Warn($"CJK font fallback: 应用字体失败：{ex.Message}");
+-					return;
+-				}
+-
+-				await Task.Delay(RetryDelayMs);
+-			}
+-
+-			Plugin.Log?.Warn("CJK font fallback: 超时仍未拿到 BSML 主字体，已放弃");
+-		}
+-
+-		/// <summary>必须在主线程调用。返回 true 表示不再需要重试。</summary>
+-		private static bool ApplyOnMainThread() {
+-			TMP_FontAsset mainFont = BeatSaberUI.MainTextFont;
+-			if(mainFont == null)
+-				return false;
+-
+-			var fallbacks = mainFont.fallbackFontAssetTable;
+-			if(fallbacks == null)
+-				return true;
+-
+-			int added = 0;
+-			foreach(string family in CandidateFamilies) {
+-				try {
+-					if(!FontManager.TryGetTMPFontByFamily(family, out TMP_FontAsset font) || font == null)
+-						continue;
+-
+-					if(fallbacks.Any(x => x != null && x.name == font.name))
+-						continue;
+-
+-					fallbacks.Add(font);
+-					added++;
+-				} catch(Exception ex) {
+-					Plugin.Log?.Warn($"CJK font fallback: 加载字体 \"{family}\" 失败：{ex.Message}");
+-				}
+-			}
+-
+-			if(added > 0)
+-				Plugin.Log?.Info($"CJK font fallback: 已挂载 {added} 个中文字体到 BSML 主字体");
+-			else
+-				Plugin.Log?.Warn("CJK font fallback: 没有找到可用的中文字体（可能需要安装微软雅黑）");
+-
+-			return true;
+-		}
+-	}
+-}
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/Configs.cs Camera2-zh/Utils/Configs.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/CustomNotes.cs Camera2-zh/Utils/CustomNotes.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/Easings.cs Camera2-zh/Utils/Easings.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/GameScenes.cs Camera2-zh/Utils/GameScenes.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/JsonConverters.cs Camera2-zh/Utils/JsonConverters.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/ModMaps.cs Camera2-zh/Utils/ModMaps.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/OscClient.cs Camera2-zh/Utils/OscClient.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/Scoresaber.cs Camera2-zh/Utils/Scoresaber.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/SharedCoroutineStarter.cs Camera2-zh/Utils/SharedCoroutineStarter.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/TransformChain.cs Camera2-zh/Utils/TransformChain.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/VisibilityMasks.cs Camera2-zh/Utils/VisibilityMasks.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj upstream/0.6.118/Utils/WinAPI.cs Camera2-zh/Utils/WinAPI.cs
+diff diff -ruN upstream/0.6.118 Camera2-zh -x bin -x obj Camera2-zh/Utils/ZhNames.cs upstream/0.6.118/Utils/ZhNames.cs
+--- Camera2-zh/Utils/ZhNames.cs	2026-12-01 22:00:52.779266700 +0800
++++ upstream/0.6.118/Utils/ZhNames.cs
+@@ -1,99 +1,0 @@
+-using Camera2.Configuration;
+-
+-namespace Camera2.Utils {
+-	/// <summary>
+-	/// 面向玩家的中文枚举名称（用于下拉框、场景勾选、相机详情等）。
+-	/// BSML 默认会直接显示枚举成员名，汉化后统一走这里。
+-	/// </summary>
+-	internal static class ZhNames {
+-		internal static string Of(CameraType type) {
+-			switch(type) {
+-				case CameraType.FirstPerson:
+-					return "第一人称";
+-				case CameraType.Attached:
+-					return "附着跟随";
+-				case CameraType.Positionable:
+-					return "可定位";
+-				default:
+-					return type.ToString();
+-			}
+-		}
+-
+-		internal static string Of(WorldCamVisibility visibility) {
+-			switch(visibility) {
+-				case WorldCamVisibility.Visible:
+-					return "显示";
+-				case WorldCamVisibility.HiddenWhilePlaying:
+-					return "游玩时隐藏";
+-				case WorldCamVisibility.Hidden:
+-					return "隐藏";
+-				default:
+-					return visibility.ToString();
+-			}
+-		}
+-
+-		internal static string Of(WallVisiblity visibility) {
+-			switch(visibility) {
+-				case WallVisiblity.Visible:
+-					return "显示";
+-				case WallVisiblity.Transparent:
+-					return "半透明";
+-				case WallVisiblity.Hidden:
+-					return "隐藏";
+-				default:
+-					return visibility.ToString();
+-			}
+-		}
+-
+-		internal static string Of(NoteVisibility visibility) {
+-			switch(visibility) {
+-				case NoteVisibility.Hidden:
+-					return "隐藏";
+-				case NoteVisibility.Visible:
+-					return "显示";
+-				case NoteVisibility.ForceCustomNotes:
+-					return "强制使用自定义音符";
+-				default:
+-					return visibility.ToString();
+-			}
+-		}
+-
+-		internal static string Of(AvatarVisibility visibility) {
+-			switch(visibility) {
+-				case AvatarVisibility.Hidden:
+-					return "隐藏";
+-				case AvatarVisibility.Visible:
+-					return "显示";
+-				case AvatarVisibility.ForceVisibleInFP:
+-					return "第一人称下强制显示";
+-				default:
+-					return visibility.ToString();
+-			}
+-		}
+-
+-		internal static string Of(SceneTypes scene) {
+-			switch(scene) {
+-				case SceneTypes.Menu:
+-					return "主菜单";
+-				case SceneTypes.MultiplayerMenu:
+-					return "多人模式菜单";
+-				case SceneTypes.Playing:
+-					return "游玩中";
+-				case SceneTypes.Playing360:
+-					return "360°/90° 游玩";
+-				case SceneTypes.PlayingModmap:
+-					return "模组谱面游玩";
+-				case SceneTypes.PlayingMulti:
+-					return "多人游玩";
+-				case SceneTypes.SpectatingMulti:
+-					return "多人观战";
+-				case SceneTypes.Replay:
+-					return "回放";
+-				case SceneTypes.FPFC:
+-					return "FPFC";
+-				default:
+-					return scene.ToString();
+-			}
+-		}
+-	}
+-}

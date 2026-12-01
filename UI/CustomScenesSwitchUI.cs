@@ -16,7 +16,7 @@ namespace Camera2.UI {
 
 		bool exists => ScenesManager.settings.customScenes.ContainsKey(name);
 
-		string name => _name == null ? "Switch to default scene" : _name;
+		string name => _name == null ? "切换到默认场景" : _name;
 
 		string camCount {
 			get {
@@ -25,11 +25,7 @@ namespace Camera2.UI {
 
 				var c = ScenesManager.settings.customScenes[name].Count;
 
-				var s = $"{c} camera";
-
-				if(c == 1) return s;
-
-				return s + "s";
+				return $"{c} 个相机";
 			}
 		}
 

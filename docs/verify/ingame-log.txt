@@ -1,0 +1,4 @@
+[WARNING @ 22:23:02 | IPA/Loader] Mod Camera2 developed for game version 1.40.0, so it may not work properly.
+[INFO @ 22:23:02 | Camera2] Camera2 loaded
+[INFO @ 22:23:02 | IPA] Camera2 (Camera2): 0.6.118
+[INFO @ 22:23:06 | Camera2] CJK font fallback: 已挂载 4 个中文字体到 BSML 主字体

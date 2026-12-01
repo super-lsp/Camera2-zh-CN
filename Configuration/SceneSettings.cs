@@ -46,7 +46,7 @@ namespace Camera2.Configuration {
 
 						File.Move(ConfigUtil.ScenesCfg, $"{ConfigUtil.ScenesCfg}.corrupted");
 					} else {
-						System.Threading.Tasks.Task.Run(() => WinAPI.MessageBox(IntPtr.Zero, "It seems like the Formatting of your Scenes.json is invalid! It was not loaded.\n\nIf you cant figure out how to fix the formatting you can simply delete it which will recreate it on next load", "Camera2", 0x30));
+						System.Threading.Tasks.Task.Run(() => WinAPI.MessageBox(IntPtr.Zero, "你的 Scenes.json 格式有误，未能加载。\n\n如果实在不知道怎么修复，直接删掉它即可，下次加载时会重新生成", "Camera2", 0x30));
 						return;
 					}
 				}

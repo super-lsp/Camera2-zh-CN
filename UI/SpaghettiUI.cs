@@ -9,6 +9,7 @@ using BeatSaberMarkupLanguage.ViewControllers;
 using Camera2.Behaviours;
 using Camera2.Configuration;
 using Camera2.Managers;
+using Camera2.Utils;
 using HarmonyLib;
 using HMUI;
 using System;
@@ -31,7 +32,7 @@ namespace Camera2.UI {
 		internal static CustomScenesSwitchUI scenesSwitchUI = new CustomScenesSwitchUI();
 
 		public static void Init() {
-			MenuButtons.Instance.RegisterButton(new MenuButton("Camera2", "This is a Camera plugin 2 4Head", ShowFlow, true));
+			MenuButtons.Instance.RegisterButton(new MenuButton("Camera2", "这是一个相机插件 2（4Head）", ShowFlow, true));
 
 			GameplaySetup.Instance.AddTab("Camera2", "Camera2.UI.Views.customScenesList.bsml", scenesSwitchUI);
 		}
@@ -295,6 +296,13 @@ namespace Camera2.UI {
 		[UIAction("SetRenderDistanceShort")] void SetRenderDistanceShort() => cam.settings.farZ = 10f;
 		[UIAction("SetRenderDistanceUnlimited")] void SetRenderDistanceUnlimited() => cam.settings.farZ = 5000f;
 
+		// 下拉框显示中文（BSML 的 formatter 机制），底层枚举值保持不变
+		[UIAction("formatCameraType")] string FormatCameraType(object value) => value is CameraType t ? ZhNames.Of(t) : value?.ToString();
+		[UIAction("formatWorldCamVisibility")] string FormatWorldCamVisibility(object value) => value is WorldCamVisibility v ? ZhNames.Of(v) : value?.ToString();
+		[UIAction("formatWallVisibility")] string FormatWallVisibility(object value) => value is WallVisiblity v ? ZhNames.Of(v) : value?.ToString();
+		[UIAction("formatNoteVisibility")] string FormatNoteVisibility(object value) => value is NoteVisibility v ? ZhNames.Of(v) : value?.ToString();
+		[UIAction("formatAvatarVisibility")] string FormatAvatarVisibility(object value) => value is AvatarVisibility v ? ZhNames.Of(v) : value?.ToString();
+
 
 		private static readonly List<object> types = new List<object> { CameraType.FirstPerson, CameraType.Positionable };
 		private static readonly List<object> antiAliasingLevels = new List<object> { 1, 2, 4, 8 };
@@ -307,6 +315,8 @@ namespace Camera2.UI {
 		class SceneToggle : NotifiableSettingsObj {
 			internal SettingsView host;
 			internal SceneTypes type;
+
+			internal string sceneName => ZhNames.Of(type);
 
 			internal bool val {
 				get => ScenesManager.settings.scenes[type].Contains(host.camName);
@@ -401,7 +411,7 @@ namespace Camera2.UI {
 	class CamList : BSMLResourceViewController {
 		public override string ResourceName => "Camera2.UI.Views.camList.bsml";
 
-		private readonly string cam2Version = $"Version {Assembly.GetExecutingAssembly().GetName().Version.ToString(3)} by Kinsi55";
+		private readonly string cam2Version = $"版本 {Assembly.GetExecutingAssembly().GetName().Version.ToString(3)} · Kinsi55";
 
 		[UIComponent("deleteButton")] public NoTransitionsButton deleteButton = null;
 		[UIComponent("camList")] public CustomCellListTableData list = null;
@@ -418,8 +428,8 @@ namespace Camera2.UI {
 
 			int sceneCount => ScenesManager.settings.scenes.Values.Count(x => x.Contains(name)) + ScenesManager.settings.customScenes.Values.Count(x => x.Contains(name));
 
-			string details => $"{cam.settings.type}, assigned to {sceneCount} {(sceneCount == 1 ? "Scene" : "Scenes")}";
-			string layerUIText => $"Layer {cam.settings.layer}{(CamManager.cams.Values.Count(x => x.settings.layer == cam.settings.layer) > 1 ? " <color=#d5a145>⚠</color>" : "")}";
+			string details => $"{ZhNames.Of(cam.settings.type)}，已分配到 {sceneCount} 个场景";
+			string layerUIText => $"图层 {cam.settings.layer}{(CamManager.cams.Values.Count(x => x.settings.layer == cam.settings.layer) > 1 ? " <color=#d5a145>⚠</color>" : "")}";
 
 			[UIComponent("bgContainer")] ImageView bg = null;
 
@@ -474,10 +484,10 @@ namespace Camera2.UI {
 			Coordinator.instance.ShowSettingsForCam(cam);
 		}
 
-		void AddCamDefault() => AddCam(GetNewCam("Unnamed Camera"));
+		void AddCamDefault() => AddCam(GetNewCam("未命名相机"));
 
 		void AddCamSideview() {
-			var cam = CamManager.AddNewCamera("Side View");
+			var cam = CamManager.AddNewCamera("侧视");
 
 			cam.settings.type = CameraType.Positionable;
 			cam.settings.FOV = 75;
@@ -495,7 +505,7 @@ namespace Camera2.UI {
 		}
 
 		void AddCamBackview() {
-			var cam = CamManager.AddNewCamera("Back View");
+			var cam = CamManager.AddNewCamera("后视");
 
 			cam.settings.type = CameraType.Positionable;
 			cam.settings.FOV = 42;
@@ -513,7 +523,7 @@ namespace Camera2.UI {
 		}
 
 		void AddCamThirdperson() {
-			var cam = GetNewCam("Static Thirdperson");
+			var cam = GetNewCam("静态第三人称");
 
 			cam.settings.type = CameraType.Positionable;
 			cam.settings.FOV = 75;
@@ -524,7 +534,7 @@ namespace Camera2.UI {
 		}
 
 		void AddCamAvatarFaceCam() {
-			var cam = GetNewCam("Facecam");
+			var cam = GetNewCam("面部相机");
 
 			cam.settings.type = CameraType.FirstPerson;
 			cam.settings.FOV = 75;
@@ -567,9 +577,9 @@ namespace Camera2.UI {
 		[UIComponent("sponsorsText")] CurvedTextMeshPro sponsorsText = null;
 		void OpenSponsorsLink() => Process.Start("https://github.com/sponsors/kinsi55");
 		void OpenSponsorsModal() {
-			sponsorsText.text = "Loading...";
+			sponsorsText.text = "加载中...";
 			Task.Run(() => {
-				string desc = "Failed to load";
+				string desc = "加载失败";
 				try {
 					desc = (new WebClient()).DownloadString("http://kinsi.me/sponsors/bsout.php");
 				} catch { }

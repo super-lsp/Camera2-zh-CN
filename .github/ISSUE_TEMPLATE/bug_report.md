@@ -1,12 +1,12 @@
 ---
-name: Bug report
-about: Create a report to help us improve
-title: Short explanation of the issue goes here
+name: Bug 报告
+about: 创建报告来帮助改进插件
+title: 在这里简短描述问题
 labels: bug, unconfirmed
 assignees: ''
 
 ---
 
-Please describe in detail what issue you encounter and potentially why you think it is a bug and not expected behaviour.
+请详细描述你遇到的问题，以及为什么你认为这是 Bug 而不是预期行为。
 
-Additionally, please create a Zip file of your Camera2 config folder and attach it to the issue, thanks!
+另外，请把 Camera2 配置文件夹打包成 Zip 并附加到这个 Issue 里，谢谢！

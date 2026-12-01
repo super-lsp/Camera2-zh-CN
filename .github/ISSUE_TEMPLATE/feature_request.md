@@ -1,10 +1,10 @@
 ---
-name: Feature request
-about: Suggest an idea for a new feature
+name: 功能建议
+about: 提议一个新功能的想法
 title: ''
 labels: enhancement
 assignees: ''
 
 ---
 
-Got an idea for a feature you'd love to see? Please describe in detail what your idea is, why you think it would make sense to add it and possibly provide examples of your use case
+有想要的新功能吗？请详细描述你的想法、为什么你觉得加入它有意义，最好再给出你的使用场景示例。

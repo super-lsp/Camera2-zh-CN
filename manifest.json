@@ -4,7 +4,7 @@
 	"name": "Camera2",
 	"author": "Kinsi55",
 	"version": "0.6.118",
-	"description": "If Camera Plus is so good, why is there no Camera Plus 2?",
+	"description": "如果 Camera Plus 那么好，那为什么没有 Camera Plus 2？—— Camera2 从零重写，为桌面端多机位观赛提供大量高级选项与工具。",
 	"gameVersion": "1.40.0",
 	"dependsOn": {
 		"BSIPA": "^4.3.5",

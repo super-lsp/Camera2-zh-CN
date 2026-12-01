@@ -1,174 +1,174 @@
 ﻿<vertical child-control-height='false' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://raw.githubusercontent.com/monkeymanboy/BSML-Docs/gh-pages/BSMLSchema.xsd'>
 	<tab-selector tab-tag='tabs' id='tabSelector'/>
 
-	<tab tags='tabs' tab-name='General'>
+	<tab tags='tabs' tab-name='常规'>
 		<modifier-container child-expand-width='true' horizontal-fit='PreferredSize'>
-			<string-setting text='Camera Name' value='camName' bind-value='true' apply-on-change='true'/>
-			<dropdown-list-setting text='Camera Type' value='type' choices='types' bind-value='true' apply-on-change='true'/>
-			<slider-setting text='Field of View' min='3' max='140' increment='0.01' value='FOV' bind-value='true' apply-on-change='true'/>
-			<slider-setting text='Render Scale' min='0.2' max='3' increment='0.1' value='renderScale' bind-value='true' apply-on-change='true'/>
-			<list-setting text='Anti Aliasing' value='antiAliasing' choices='antiAliasingLevels' bind-value='true' apply-on-change='true'/>
+			<string-setting text='相机名称' value='camName' bind-value='true' apply-on-change='true'/>
+			<dropdown-list-setting text='相机类型' value='type' choices='types' formatter='formatCameraType' bind-value='true' apply-on-change='true'/>
+			<slider-setting text='视野（FOV）' min='3' max='140' increment='0.01' value='FOV' bind-value='true' apply-on-change='true'/>
+			<slider-setting text='渲染缩放' min='0.2' max='3' increment='0.1' value='renderScale' bind-value='true' apply-on-change='true'/>
+			<list-setting text='抗锯齿' value='antiAliasing' choices='antiAliasingLevels' bind-value='true' apply-on-change='true'/>
 			
-			<dropdown-list-setting id='worldcamVisibilityInput' text='Ingame Cam Visibility' value='worldCamVisibility' choices='worldCamVisibilities' bind-value='true' apply-on-change='true'/>
-			<slider-setting id='previewSizeSlider' text='Ingame preview size' min='0.3' max='3' increment='0.1' value='previewSize' bind-value='true' apply-on-change='true'/>
-			<slider-setting id='zOffsetSlider' text='Z Offset' min='-2' max='0.5' increment='0.1' value='zOffset' bind-value='true' apply-on-change='true'/>
-			<slider-setting id='xRotationSlider' text='X Rotation Offset (Pitch)' min='-45' max='45' increment='0.5' value='xRotation' bind-value='true' apply-on-change='true'
-				hover-hint='If you tend to tilt your head down / up a lot while playing you can use this to make the desktop view look more forward'
+			<dropdown-list-setting id='worldcamVisibilityInput' text='游戏内相机显示' value='worldCamVisibility' choices='worldCamVisibilities' formatter='formatWorldCamVisibility' bind-value='true' apply-on-change='true'/>
+			<slider-setting id='previewSizeSlider' text='游戏内预览尺寸' min='0.3' max='3' increment='0.1' value='previewSize' bind-value='true' apply-on-change='true'/>
+			<slider-setting id='zOffsetSlider' text='Z 轴偏移' min='-2' max='0.5' increment='0.1' value='zOffset' bind-value='true' apply-on-change='true'/>
+			<slider-setting id='xRotationSlider' text='X 轴旋转偏移（俯仰）' min='-45' max='45' increment='0.5' value='xRotation' bind-value='true' apply-on-change='true'
+				hover-hint='如果你游玩时习惯性地大幅低头 / 抬头，可以用这个把桌面视角调得更偏向正前方'
 			/>
-			<checkbox id='pivotingOffsetToggle' text='Pivoting Firstperson Offset' value='misc_pivotingOffset' bind-value='true' apply-on-change='true'
-				hover-hint='Turning this off changes the offset to be absolute (Like it works in Camera Plus) instead of pivoting around the head position. Both have their advantages and disadvantages'
+			<checkbox id='pivotingOffsetToggle' text='第一人称枢轴偏移' value='misc_pivotingOffset' bind-value='true' apply-on-change='true'
+				hover-hint='关闭后会变成绝对偏移（和 Camera Plus 的行为一致），而不是绕头部位置旋转。两种方式各有优缺点'
 			/>
-			<checkbox text='Lock Desktop screen position / size' value='viewRect_isLocked' bind-value='true' apply-on-change='true'
-				hover-hint='Locks the position / size of the Cameras screen (Unless you are not editing its settings) to prevent accidental changes'
+			<checkbox text='锁定桌面窗口位置 / 尺寸' value='viewRect_isLocked' bind-value='true' apply-on-change='true'
+				hover-hint='锁定相机画面在桌面窗口中的位置 / 尺寸（正在编辑其设置时除外），防止误触改动'
 			/>
 		</modifier-container>
 	</tab>
 	
-	<tab tags='tabs' tab-name='Visibility'>
+	<tab tags='tabs' tab-name='可见性'>
 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize' pad-top='3'>
 			<modifier-container child-expand-width='true' horizontal-fit='PreferredSize'>
-				<dropdown-list-setting text='Walls' value="visibility_Walls" choices='visibilities_Walls' bind-value='true' apply-on-change='true'/>
-				<dropdown-list-setting text='Notes' value="visibility_Notes" choices='visibilities_Notes' bind-value='true' apply-on-change='true'/>
-				<dropdown-list-setting text='Avatar' value="visibility_Avatar" choices='visibilities_Avatar' bind-value='true' apply-on-change='true'/>
-				<checkbox text='Debris' value='visibility_Debris' bind-value='true' apply-on-change='true'/>
-				<checkbox text='Cut Particles' value='visibility_CutParticles' bind-value='true' apply-on-change='true'/>
+				<dropdown-list-setting text='墙体' value="visibility_Walls" choices='visibilities_Walls' formatter='formatWallVisibility' bind-value='true' apply-on-change='true'/>
+				<dropdown-list-setting text='音符' value="visibility_Notes" choices='visibilities_Notes' formatter='formatNoteVisibility' bind-value='true' apply-on-change='true'/>
+				<dropdown-list-setting text='虚拟形象' value="visibility_Avatar" choices='visibilities_Avatar' formatter='formatAvatarVisibility' bind-value='true' apply-on-change='true'/>
+				<checkbox text='碎块' value='visibility_Debris' bind-value='true' apply-on-change='true'/>
+				<checkbox text='切割粒子' value='visibility_CutParticles' bind-value='true' apply-on-change='true'/>
 				<checkbox text='UI' value='visibility_UI' bind-value='true' apply-on-change='true'/>
-				<checkbox text='Floor' value='visibility_Floor' bind-value='true' apply-on-change='true'/>
-				<checkbox text='Sabers' value='visibility_Sabers' bind-value='true' apply-on-change='true'/>
-				<checkbox text='Everything Else' value='visibility_EverythingElse' bind-value='true' apply-on-change='true'/>
+				<checkbox text='地板' value='visibility_Floor' bind-value='true' apply-on-change='true'/>
+				<checkbox text='光剑' value='visibility_Sabers' bind-value='true' apply-on-change='true'/>
+				<checkbox text='其他所有' value='visibility_EverythingElse' bind-value='true' apply-on-change='true'/>
 			</modifier-container>
 			<horizontal pad-top='2' preferred-width='90' horizontal-fit='PreferredSize'>
 				<horizontal>
-					<text text='Set Render Distance' font-size='3'/>
+					<text text='渲染距离' font-size='3'/>
 				</horizontal>
 				<horizontal>
-					<button text='Near (6)' on-click='SetRenderDistanceNear'/>
-					<button text='Short (10)' on-click='SetRenderDistanceShort'/>
-					<button text='Unlimited' on-click='SetRenderDistanceUnlimited'/>
+					<button text='近 (6)' on-click='SetRenderDistanceNear'/>
+					<button text='短 (10)' on-click='SetRenderDistanceShort'/>
+					<button text='无限' on-click='SetRenderDistanceUnlimited'/>
 				</horizontal>
 			</horizontal>
 		</vertical>
 	</tab>
 	
-	<tab tags='tabs' tab-name='Smoothing' id='smoothfollowTab'>
+	<tab tags='tabs' tab-name='平滑' id='smoothfollowTab'>
 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize'>
 			<modifier-container child-expand-width='true'>
-				<checkbox text='Force Upright' value='smoothFollow_forceUpright' bind-value='true' apply-on-change='true' 
-						  hover-hint='Ignores / prevents sideways rotation of the camera'
+				<checkbox text='强制保持竖直' value='smoothFollow_forceUpright' bind-value='true' apply-on-change='true' 
+						  hover-hint='忽略 / 阻止相机的侧向旋转'
 				/>
-				<checkbox text='Follow Replay Position' value='smoothFollow_followReplayPosition' bind-value='true' apply-on-change='true'
-						  hover-hint='When watching a replay follow the Replay head position instead of the current HMD one'
+				<checkbox text='跟随回放位置' value='smoothFollow_followReplayPosition' bind-value='true' apply-on-change='true'
+						  hover-hint='观看回放时，跟随回放中的头部位置，而不是当前头显的位置'
 				/>
-				<slider-setting text='Position Smoothing *' min='0.1' max='50' increment='0.1' value='smoothFollow_position' bind-value='true' apply-on-change='true'/>
-				<slider-setting text='Rotation Smoothing *' min='0.1' max='50' increment='0.1' value='smoothFollow_rotation' bind-value='true' apply-on-change='true'/>
+				<slider-setting text='位置平滑 *' min='0.1' max='50' increment='0.1' value='smoothFollow_position' bind-value='true' apply-on-change='true'/>
+				<slider-setting text='旋转平滑 *' min='0.1' max='50' increment='0.1' value='smoothFollow_rotation' bind-value='true' apply-on-change='true'/>
 			</modifier-container>
-			<text text="* Lower value = More smoothing" color="#CCC" font-size="3" align="Center"></text>
+			<text text="* 数值越低 = 平滑越强" color="#CCC" font-size="3" align="Center"></text>
 		</vertical>
 	</tab>
 	
-	<tab tags='tabs' tab-name='Modmaps'>
+	<tab tags='tabs' tab-name='模组谱面'>
 		<modifier-container child-expand-width='true' horizontal-fit='PreferredSize'>
-			<checkbox id='modmapExt_moveWithMapCheckbox' text='Follow Map movement' value='modmapExt_moveWithMap' bind-value='true' apply-on-change='true'
-					  hover-hint='Make the Camera follow the Map movement / rotation'
+			<checkbox id='modmapExt_moveWithMapCheckbox' text='跟随谱面移动' value='modmapExt_moveWithMap' bind-value='true' apply-on-change='true'
+					  hover-hint='让相机跟随谱面的移动 / 旋转'
 			/>
-			<checkbox text='Auto-Visible Walls' value='modmapExt_autoOpaqueWalls' bind-value='true' apply-on-change='true'
-					  hover-hint='When playing a modded Map automatically make the Walls opaque for this Camera'
+			<checkbox text='自动显示墙体' value='modmapExt_autoOpaqueWalls' bind-value='true' apply-on-change='true'
+					  hover-hint='游玩模组谱面时，自动为这个相机把墙体变为不透明'
 			/>
-			<checkbox text='Auto-Hide HUD' value='modmapExt_autoHideHUD' bind-value='true' apply-on-change='true'
-					  hover-hint='When playing a modded Map automatically hide the HUD for this Camera'
+			<checkbox text='自动隐藏 HUD' value='modmapExt_autoHideHUD' bind-value='true' apply-on-change='true'
+					  hover-hint='游玩模组谱面时，自动为这个相机隐藏 HUD'
 			/>
 		</modifier-container>
 	</tab>
 	
-	<tab tags='tabs' tab-name='360/90' id='follow360Tab'>
+	<tab tags='tabs' tab-name='360°/90°' id='follow360Tab'>
 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize'>
 			<modifier-container child-expand-width='true' horizontal-fit='PreferredSize'>
-				<checkbox text='Enabled' value='follow360_moveWithMap' bind-value='true' apply-on-change='true'
-						  hover-hint='Makes it so the Camera follows the Map rotation in 90/360 levels'
+				<checkbox text='启用' value='follow360_moveWithMap' bind-value='true' apply-on-change='true'
+						  hover-hint='让相机在 90°/360° 谱面中跟随地图旋转'
 				/>
-				<slider-setting text='Rotation Smoothing *' min='0.1' max='50' increment='0.1' value='follow360_smoothing' bind-value='true' apply-on-change='true'/>
+				<slider-setting text='旋转平滑 *' min='0.1' max='50' increment='0.1' value='follow360_smoothing' bind-value='true' apply-on-change='true'/>
 			</modifier-container>
-			<text text="* Lower value = More smoothing" color="#CCC" font-size="3" align="Center"/>
+			<text text="* 数值越低 = 平滑越强" color="#CCC" font-size="3" align="Center"/>
 		</vertical>
 	</tab>
 	
-	<tab tags='tabs' tab-name='Scenes' horizontal-fit='PreferredSize'>
+	<tab tags='tabs' tab-name='场景' horizontal-fit='PreferredSize'>
 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize' spacing='5' >
 			<horizontal preferred-width="90">
 				<text color="#CCC" font-size="4" align="Center" word-wrapping="true"
-					text="ⓘ To get a detailed explanation of how Scenes work and how to use them correctly please check out the Wiki linked in the left panel. The usage / possibility of custom scenes is also outlined there"
+					text="ⓘ 想了解场景的工作原理和正确用法，请查看左侧面板里链接的 Wiki，自定义场景的用法 / 可能性也在那里有说明"
 				/>
 			</horizontal>
 			<horizontal preferred-width="110" child-expand-width='true'>
 				<grid cell-size-x='46' cell-size-y='6' spacing-x='7' spacing-y='2' child-align='MiddleCenter'>
 					<macro.for-each items='scenes'>
-						<checkbox text='~type' value='val' bind-value='true' apply-on-change='true' font-align='MidlineRight'/>
+						<checkbox text='~sceneName' value='val' bind-value='true' apply-on-change='true' font-align='MidlineRight'/>
 					</macro.for-each>
 				</grid>
 			</horizontal>
 		</vertical>
 	</tab>
 
-	<tab tags='tabs' tab-name='Effects'>
+	<tab tags='tabs' tab-name='特效'>
 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize'>
 			<modifier-container child-expand-width='true' horizontal-fit='PreferredSize' pad-bottom='5'>
 				<horizontal preferred-width="90">
 					<text color="#EEC" font-size="4" align="Center" word-wrapping="true"
-						text="⚠ Having Smoke on in the Graphics settings can cause issues"
+						text="⚠ 在画面设置里开启烟雾（Smoke）可能会导致问题"
 					/>
 				</horizontal>
 				<horizontal preferred-width="90">
 					<text color="#CCC" font-size="4" align="Center" word-wrapping="true"
-						text="ⓘ The ingame Preview of Cameras does not have transparency. To see the full Effect check the desktop view"
+						text="ⓘ 游戏内的相机预览不显示透明效果。要看到完整效果请查看桌面窗口"
 					/>
 				</horizontal>
 				<horizontal preferred-width="90" pad-bottom="5">
 					<text color="#CCC" font-size="4" align="Center" word-wrapping="true"
-						text="ⓘ You can shorten the Render Distance limit of this Camera in the Visibility Tab to, depending on your intended use, improve the transparency"
+						text="ⓘ 你可以在「可见性」标签页里缩短这个相机的渲染距离上限，视用途不同可以改善透明效果"
 					/>
 				</horizontal>
-				<checkbox text='Force Depth Texture' value='postprocessing_forceDepthTexture' bind-value='true' apply-on-change='true'
-					hover-hint='Forces a Depthtexture to be rendered for this Camera, even if your Graphic settings dont need it (Only Smoke needs it). Used by Transparency to better decide what should be transparent'
+				<checkbox text='强制深度贴图' value='postprocessing_forceDepthTexture' bind-value='true' apply-on-change='true'
+					hover-hint='强制为这个相机渲染深度贴图，即使你的画面设置并不需要（只有烟雾需要）。透明度功能用它来更准确地判断哪些物体应该透明'
 				/>
-				<slider-setting text='Transparency Threshold *' min='0' max='79.5' increment='0.5' value='postprocessing_transparencyThreshold' bind-value='true' apply-on-change='true'/>
+				<slider-setting text='透明度阈值 *' min='0' max='79.5' increment='0.5' value='postprocessing_transparencyThreshold' bind-value='true' apply-on-change='true'/>
 			</modifier-container>
-			<text text="* Higher = More Transparent, 0 = Off" color="#CCC" font-size="3" align="Center"/>
+			<text text="* 数值越高 = 越透明，0 = 关闭" color="#CCC" font-size="3" align="Center"/>
 		</vertical>
 	</tab>
 
-	<tab tags='tabs' tab-name='Misc'>
+	<tab tags='tabs' tab-name='杂项'>
 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize' spacing='5'>
 			<horizontal preferred-width="90">
 				<text color="#CCC" font-size="3.6" align="Center" word-wrapping="true"
-					text="ⓘ These are settings which normally would only be configurable via the config because I dont want them to clutter the UI, but now they live here"
+					text="ⓘ 这些设置原本只能改配置文件（因为不想让界面太杂乱），现在它们被放在这里"
 				/>
 			</horizontal>
 			<modifier-container child-expand-width='true' horizontal-fit='PreferredSize'>
-				<checkbox text='Use Orthographic projection' value='misc_orthographic' bind-value='true' apply-on-change='true'
-					hover-hint='Makes the Camera use an orthographic projection instead of perspective. The FOV is still used to configure the "FOV" (orthographic size)'
+				<checkbox text='使用正交投影' value='misc_orthographic' bind-value='true' apply-on-change='true'
+					hover-hint='让相机使用正交投影而不是透视投影。FOV 仍然用来配置视野（正交尺寸）'
 				/>
-				<checkbox text='Attach to Spectating Plattform (MP)' value='multiplayer_followSpectatorPlattform' bind-value='true' apply-on-change='true'
-					hover-hint="When spectating, should this Camera attach / follow the Plattform you're on or not"
+				<checkbox text='附着到观战平台（MP）' value='multiplayer_followSpectatorPlattform' bind-value='true' apply-on-change='true'
+					hover-hint="观战时，这个相机是否附着 / 跟随你所在的平台"
 				/>
-				<checkbox text='Enable Movementscript in Menu' value='misc_MovementScript_enableInMenu' bind-value='true' apply-on-change='true'
-					hover-hint='If the Camera has a Movement Script assigned this will make it so it doesnt run just while in Songs but also while in the Menu'
+				<checkbox text='在菜单中启用运镜脚本' value='misc_MovementScript_enableInMenu' bind-value='true' apply-on-change='true'
+					hover-hint='若相机已指定运镜脚本，开启后它不仅在歌曲中运行，在菜单中也会运行'
 				/>
 				<horizontal preferred-width="90" pad-top="3">
 					<text color="#EEC" font-size="4" align="Center" word-wrapping="true"
-						text="⚠ Do not set a FPS limit unless you either absolutely need to, or understand the consequences. Check the Camera Configuration Wiki page for more details."
+						text="⚠ 除非你确实需要，或者清楚后果，否则不要设置 FPS 上限。详情请查看相机配置 Wiki 页面。"
 					/>
 				</horizontal>
-				<slider-setting text='FPS Limit (0 = off)' min='0' max='240' increment='1' integer-only='true' value='fpsLimit' bind-value='true' apply-on-change='true'/>
+				<slider-setting text='FPS 上限（0 = 关闭）' min='0' max='240' increment='1' integer-only='true' value='fpsLimit' bind-value='true' apply-on-change='true'/>
 			</modifier-container>
 		</vertical>
 	</tab>
 
-	<tab tags='tabs' tab-name='Display' horizontal-fit='PreferredSize' id='viewRectTab'>
+	<tab tags='tabs' tab-name='显示' horizontal-fit='PreferredSize' id='viewRectTab'>
 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize'>
-			<slider-setting text='X Position (Lower Left corner)' min='0' max='1' increment='0.02' value='viewRect_x' bind-value='true' apply-on-change='true'/>
-			<slider-setting text='Y Position (Lower Left corner)' min='0' max='1' increment='0.02' value='viewRect_y' bind-value='true' apply-on-change='true'/>
-			<slider-setting text='Width' min='0.04' max='1' increment='0.02' value='viewRect_width' bind-value='true' apply-on-change='true'/>
-			<slider-setting text='Height' min='0.04' max='1' increment='0.02' value='viewRect_height' bind-value='true' apply-on-change='true'/>
+			<slider-setting text='X 位置（左下角）' min='0' max='1' increment='0.02' value='viewRect_x' bind-value='true' apply-on-change='true'/>
+			<slider-setting text='Y 位置（左下角）' min='0' max='1' increment='0.02' value='viewRect_y' bind-value='true' apply-on-change='true'/>
+			<slider-setting text='宽度' min='0.04' max='1' increment='0.02' value='viewRect_width' bind-value='true' apply-on-change='true'/>
+			<slider-setting text='高度' min='0.04' max='1' increment='0.02' value='viewRect_height' bind-value='true' apply-on-change='true'/>
 		</vertical>
 	</tab>
 </vertical>

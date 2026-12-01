@@ -70,6 +70,8 @@ namespace Camera2 {
 					SDK.ReplaySources.Register(new ScoresaberUtil.SSReplaySource());
 			});
 
+			CjkFontFallback.Init();
+
 			MainMenuAwaiter.MainMenuInitializing += delegate {
 				UI.SpaghettiUI.Init();
 			};

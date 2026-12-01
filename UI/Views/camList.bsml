@@ -1,16 +1,16 @@
 ﻿<vertical xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://raw.githubusercontent.com/monkeymanboy/BSML-Docs/gh-pages/BSMLSchema.xsd'>
 	<horizontal bg='panel-top-gradient' anchor-min-y='-1'>
-		<text text='Cameras' align='Center'></text>
+		<text text='相机列表' align='Center'></text>
 	</horizontal>
 	<horizontal>
 		<vertical preferred-width='27'>
-			<button click-event='addCamModal' text='Add Camera' horizontal-fit='Unconstrained'/>
-			<button id='deleteButton' click-event='showDelConf' text='Delete Camera' hover-hint='You will FC your next Song and get a PB OkayChamp' horizontal-fit='Unconstrained'/>
-			<button click-event='showViewrectModal' on-click='UnlockCamPosTab' text='Move Display' horizontal-fit='Unconstrained'/>
-			<button text='Camera2 Wiki' on-click='ShowWiki' click-event='showLinkInfoModal' pad-top='13' horizontal-fit='Unconstrained'/>
-			<button text='Github' on-click='ShowGithub' click-event='showLinkInfoModal' hover-hint='Report bugs!' horizontal-fit='Unconstrained'/>
+			<button click-event='addCamModal' text='添加相机' horizontal-fit='Unconstrained'/>
+			<button id='deleteButton' click-event='showDelConf' text='删除相机' hover-hint='祝你下一首歌 FC 并刷新 PB OkayChamp' horizontal-fit='Unconstrained'/>
+			<button click-event='showViewrectModal' on-click='UnlockCamPosTab' text='移动显示窗口' horizontal-fit='Unconstrained'/>
+			<button text='Camera2 百科' on-click='ShowWiki' click-event='showLinkInfoModal' pad-top='13' horizontal-fit='Unconstrained'/>
+			<button text='GitHub' on-click='ShowGithub' click-event='showLinkInfoModal' hover-hint='反馈 Bug！' horizontal-fit='Unconstrained'/>
 			<text text="~cam2Version" align="Center" font-size="3" font-color="#CC6E3B"/>
-			<clickable-text text='♥ Donate' font-size="4" align="Center" click-event="OpenSponsorModal" on-click="OpenSponsorsModal"/>
+			<clickable-text text='♥ 赞助' font-size='4' align='Center' click-event="OpenSponsorModal" on-click="OpenSponsorsModal"/>
 			
 			<!--<button on-click='AddCam' text='Up Layer'></button>-->
 		</vertical>
@@ -31,8 +31,8 @@
 			<page-button event-click='camList#PageUp' direction='Up' pref-height='3' pref-width='4'/>
 			<horizontal child-control-height='false' child-align='MiddleCenter'>
 				<vertical preferred-height='20' vertical-fit='PreferredSize'>
-					<button text='+' on-click='LayerIncrease' hover-hint='Increase the Layer the selected Camera is on'/>
-					<button text='-' on-click='LayerDecrease' hover-hint='Decrease the Layer the selected Camera is on'/>
+					<button text='+' on-click='LayerIncrease' hover-hint='提高所选相机的图层'/>
+					<button text='-' on-click='LayerDecrease' hover-hint='降低所选相机的图层'/>
 				</vertical>
 			</horizontal>
 			<page-button event-click='camList#PageDown' direction='Down' pref-height='3' pref-width='4'/>
@@ -41,10 +41,10 @@
 	
 	<modal clickerino-offerino-closerino='true' move-to-center='true' hide-event='closeDelConf' show-event='showDelConf' size-delta-x='70' size-delta-y='30'>
 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize' pad='8'>
-			<text text='Do you really want to delete this Camera?'/>
+			<text text='确定要删除这个相机吗？'/>
 			<horizontal spacing='10' pad-top='4'>
-				<primary-button on-click='DeleteCam' text='Yes' click-event='closeDelConf'/>
-				<button text='Cancel' click-event='closeDelConf'/>
+				<primary-button on-click='DeleteCam' text='是' click-event='closeDelConf'/>
+				<button text='取消' click-event='closeDelConf'/>
 			</horizontal>
 		</vertical>
 	</modal>
@@ -53,31 +53,31 @@
 		<vertical preferred-width='72' vertical-fit='PreferredSize' pad-left='2' pad-right='2' spacing='2'>
 			<horizontal pad-bottom='2' pad-top='1'>
 				<horizontal bg='panel-top-gradient'>
-					<text text='Camera2 - Add camera from template' align='Center' font-size='4'/>
+					<text text='Camera2 - 从模板添加相机' align='Center' font-size='4'/>
 				</horizontal>
 			</horizontal>
 			<vertical spacing='1.5' pad-bottom='2' preferred-width='60'>
-				<primary-button on-click='AddCamDefault' text='Default / Unconfigured' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
-				<primary-button on-click='AddCamSideview' text='Side view / Swing cam' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
-				<primary-button on-click='AddCamBackview' text='Back view / "Cut cam"' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
-				<primary-button on-click='AddCamThirdperson' text='Static Thirdperson' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
-				<primary-button on-click='AddCamAvatarFaceCam' text='"Facecam" (For Avatars)' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
+				<primary-button on-click='AddCamDefault' text='默认 / 未配置' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
+				<primary-button on-click='AddCamSideview' text='侧视 / 挥砍视角' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
+				<primary-button on-click='AddCamBackview' text='后视 / 「切割视角」' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
+				<primary-button on-click='AddCamThirdperson' text='静态第三人称' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
+				<primary-button on-click='AddCamAvatarFaceCam' text='「面部相机」（虚拟形象用）' click-event='closeAddModal' horizontal-fit='Unconstrained'/>
 			</vertical>
-			<button text='Cancel' click-event='closeAddModal'/>
+			<button text='取消' click-event='closeAddModal'/>
 		</vertical>
 	</modal>
 	
 	<modal clickerino-offerino-closerino='true' move-to-center='true' hide-event='closeLinkInfoModal' show-event='showLinkInfoModal' size-delta-x='60' size-delta-y='25'>
 		<vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize' pad='8'>
-			<text text='A link has been opened on your desktop' align='Center'/>
-			<primary-button text='OK' click-event='closeLinkInfoModal' pad-top='4'/>
+			<text text='已在桌面打开链接' align='Center'/>
+			<primary-button text='确定' click-event='closeLinkInfoModal' pad-top='4'/>
 		</vertical>
 	</modal>
 
 	<modal clickerino-offerino-closerino='true' move-to-center='true' hide-event='closeViewrectModal' show-event='showViewrectModal' size-delta-x='80' size-delta-y='45'>
 		<vertical preferred-width='90' vertical-fit='PreferredSize' pad='8'>
-			<text align='Center' word-wrapping="true" text='Changing the size / position of a camera screen is done on the desktop window by dragging out the corners of a cameras view. If you *really* want to do it from ingame however, clicking this button unlocked a secret settings tab ("Display") where you can do that in a crude way'/>
-			<primary-button text='OK' click-event='closeViewrectModal' pad-top='4'/>
+			<text align='Center' word-wrapping="true" text='调整相机画面的大小 / 位置，可以在桌面窗口里拖拽相机画面的四角来完成。如果你*真的*想直接在游戏里调，点这个按钮会解锁一个隐藏的设置标签页（「显示」），可以用比较简陋的方式调整'/>
+			<primary-button text='确定' click-event='closeViewrectModal' pad-top='4'/>
 		</vertical>
 	</modal>
 
@@ -85,17 +85,17 @@
 		<vertical preferred-width='80' vertical-fit='PreferredSize' pad-left='2' pad-right='2' spacing='2' child-expand-width='true'>
 			<horizontal pad-bottom='2' pad-top='1'>
 				<horizontal bg='panel-top-gradient'>
-					<text text='Camera2 - Sponsors' align='Center' font-size='4'/>
+					<text text='Camera2 - 赞助者' align='Center' font-size='4'/>
 				</horizontal>
 			</horizontal>
-			<text text='Are you enjoying my stuff and want to support me?' align='Center'/>
+			<text text='喜欢我的作品，想支持我吗？' align='Center'/>
 			<horizontal>
-				<primary-button text='Open Website on Desktop' on-click='OpenSponsorsLink'/>
-				<button text='Close' click-event='CloseSponsorModal'/>
+				<primary-button text='在桌面打开网站' on-click='OpenSponsorsLink'/>
+				<button text='关闭' click-event='CloseSponsorModal'/>
 			</horizontal>
-			<text text='Current sponsors' align='Center'/>
+			<text text='当前赞助者' align='Center'/>
 			<vertical horizontal-fit='Unconstrained' vertical-fit='Unconstrained' preferred-height='45'>
-				<text-page id='sponsorsText' text='Loading...'/>
+				<text-page id='sponsorsText' text='加载中...'/>
 			</vertical>
 		</vertical>
 	</modal>
