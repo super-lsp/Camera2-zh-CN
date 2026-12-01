@@ -12,6 +12,25 @@
 
 ![设置界面截图](Screenshots/settings.jpg)
 
+#### 汉化界面预览
+
+| 可见性 | 平滑 |
+| --- | --- |
+| ![可见性](Screenshots/zh-visibility.jpg) | ![平滑](Screenshots/zh-smoothing.jpg) |
+
+| 模组谱面 | 场景 |
+| --- | --- |
+| ![模组谱面](Screenshots/zh-modmaps.jpg) | ![场景](Screenshots/zh-scenes.jpg) |
+
+| 特效 | 杂项 |
+| --- | --- |
+| ![特效](Screenshots/zh-effects.jpg) | ![杂项](Screenshots/zh-misc.jpg) |
+
+| 显示 | |
+| --- | --- |
+| ![显示](Screenshots/zh-display.jpg) | |
+
+
 ### 新功能 / 改进（除非特别说明，所有项目都可以按相机单独配置）
 
 #### 通用
