@@ -1,7 +1,7 @@
 ﻿{
 	"$schema": "https://raw.githubusercontent.com/bsmg/BSIPA-MetadataFileSchema/master/Schema.json",
 	"id": "Camera2",
-	"name": "Camera2",
+	"name": "相机2",
 	"author": "Kinsi55（汉化：super-lsp）",
 	"version": "0.6.118",
 	"description": "Camera2 的简体中文汉化版（同名替换官方版）：如果 Camera Plus 那么好，那为什么没有 Camera Plus 2？—— 从零重写，为桌面端多机位观赛提供大量高级选项与工具。",

@@ -32,9 +32,9 @@ namespace Camera2.UI {
 		internal static CustomScenesSwitchUI scenesSwitchUI = new CustomScenesSwitchUI();
 
 		public static void Init() {
-			MenuButtons.Instance.RegisterButton(new MenuButton("Camera2", "这是一个相机插件 2（4Head）", ShowFlow, true));
+			MenuButtons.Instance.RegisterButton(new MenuButton("相机2", "这是一个相机插件 2（4Head）", ShowFlow, true));
 
-			GameplaySetup.Instance.AddTab("Camera2", "Camera2.UI.Views.customScenesList.bsml", scenesSwitchUI);
+			GameplaySetup.Instance.AddTab("相机2", "Camera2.UI.Views.customScenesList.bsml", scenesSwitchUI);
 		}
 
 		private static void ShowFlow() {
@@ -615,7 +615,7 @@ namespace Camera2.UI {
 		}
 
 		public void ShowSettingsForCam(Cam2 cam, bool reselect = false) {
-			SetTitle($"Camera2 | {cam.name}");
+			SetTitle($"相机2 | {cam.name}");
 
 			if(!settingsView.SetCam(cam) && !reselect)
 				return;

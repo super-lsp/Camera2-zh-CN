@@ -1,6 +1,6 @@
 # Camera2（简体中文汉化版）
 
-> 本汉化版与官方 **Camera2 同名**（`id=Camera2`、文件 `Camera2.dll`），直接替换官方版即可；安装与注意事项见 [docs/安装说明.md](docs/安装说明.md)。
+> 本汉化版替换官方 **Camera2**：插件 `id` 保持 `Camera2` 以兼容其他模组，游戏内显示名/主菜单按钮为「相机2」；安装与注意事项见 [docs/安装说明.md](docs/安装说明.md)。
 
 [Camera Plus](https://github.com/Snow1226/CameraPlus) 的从零重写版，重点是更干净、更优化的代码基础。
 

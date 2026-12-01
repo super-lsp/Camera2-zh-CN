@@ -25,7 +25,7 @@
 +# Camera2（简体中文汉化版）
  
 -[Camera Plus](https://github.com/Snow1226/CameraPlus) rewritten from scratch with focus on a cleaner, more optimized code base
-+> 本汉化版为独立插件身份 **Camera2-ZH**（文件名 `Camera2-ZH.dll`），与官方 Camera2 互不覆盖；安装与注意事项见 [docs/安装说明.md](docs/安装说明.md)。
++> 本汉化版与官方 **Camera2 同名**（`id=Camera2`、文件 `Camera2.dll`），直接替换官方版即可；安装与注意事项见 [docs/安装说明.md](docs/安装说明.md)。
  
 -Please see [**The Wiki**](https://github.com/kinsi55/CS_BeatSaber_Camera2/wiki) for details on how to properly use / configure Camera2
 +[Camera Plus](https://github.com/Snow1226/CameraPlus) 的从零重写版，重点是更干净、更优化的代码基础。
@@ -129,11 +129,13 @@
 +- 多人模式相关功能
 --- a/manifest.json
 +++ b/manifest.json
-@@ -2,9 +2,9 @@
+@@ -1,10 +1,10 @@
+ {
  	"$schema": "https://raw.githubusercontent.com/bsmg/BSIPA-MetadataFileSchema/master/Schema.json",
  	"id": "Camera2",
- 	"name": "Camera2",
+-	"name": "Camera2",
 -	"author": "Kinsi55",
++	"name": "相机2",
 +	"author": "Kinsi55（汉化：super-lsp）",
  	"version": "0.6.118",
 -	"description": "If Camera Plus is so good, why is there no Camera Plus 2?",
@@ -236,15 +238,19 @@ Binary files /dev/null and b/Screenshots/zh-visibility.jpg differ
  using HarmonyLib;
  using HMUI;
  using System;
-@@ -31,7 +32,7 @@
+@@ -31,9 +32,9 @@
  		internal static CustomScenesSwitchUI scenesSwitchUI = new CustomScenesSwitchUI();
  
  		public static void Init() {
 -			MenuButtons.Instance.RegisterButton(new MenuButton("Camera2", "This is a Camera plugin 2 4Head", ShowFlow, true));
-+			MenuButtons.Instance.RegisterButton(new MenuButton("Camera2", "这是一个相机插件 2（4Head）", ShowFlow, true));
- 
- 			GameplaySetup.Instance.AddTab("Camera2", "Camera2.UI.Views.customScenesList.bsml", scenesSwitchUI);
+-
+-			GameplaySetup.Instance.AddTab("Camera2", "Camera2.UI.Views.customScenesList.bsml", scenesSwitchUI);
++			MenuButtons.Instance.RegisterButton(new MenuButton("相机2", "这是一个相机插件 2（4Head）", ShowFlow, true));
++
++			GameplaySetup.Instance.AddTab("相机2", "Camera2.UI.Views.customScenesList.bsml", scenesSwitchUI);
  		}
+ 
+ 		private static void ShowFlow() {
 @@ -295,6 +296,13 @@
  		[UIAction("SetRenderDistanceShort")] void SetRenderDistanceShort() => cam.settings.farZ = 10f;
  		[UIAction("SetRenderDistanceUnlimited")] void SetRenderDistanceUnlimited() => cam.settings.farZ = 5000f;
@@ -340,6 +346,15 @@ Binary files /dev/null and b/Screenshots/zh-visibility.jpg differ
  				try {
  					desc = (new WebClient()).DownloadString("http://kinsi.me/sponsors/bsout.php");
  				} catch { }
+@@ -605,7 +615,7 @@
+ 		}
+ 
+ 		public void ShowSettingsForCam(Cam2 cam, bool reselect = false) {
+-			SetTitle($"Camera2 | {cam.name}");
++			SetTitle($"相机2 | {cam.name}");
+ 
+ 			if(!settingsView.SetCam(cam) && !reselect)
+ 				return;
 --- a/UI/Views/camList.bsml
 +++ b/UI/Views/camList.bsml
 @@ -1,16 +1,16 @@
